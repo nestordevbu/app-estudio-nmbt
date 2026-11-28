@@ -131,7 +131,7 @@
   #ruta-estudio progress::-webkit-progress-bar { background:var(--mint); }
   #ruta-estudio progress::-webkit-progress-value { background:var(--green); }
   #ruta-estudio .ruta-context { color:var(--quiet); }
-  #ruta-estudio .ruta-answers { display:flex; flex-wrap:wrap; gap:8px; }
+  #ruta-estudio .ruta-answers { display:flex; justify-content:center; align-items:start; flex-wrap:wrap; gap:8px; width:100%; }
   #ruta-estudio .ruta-answers button[aria-pressed=true] { background:var(--accent-soft); border-color:var(--accent); }
   #ruta-estudio .ruta-answer-icon { display:block; font-size:2rem; min-width:48px; }
   #ruta-estudio .ruta-feedback { color:var(--green); font-weight:700; }
@@ -139,31 +139,41 @@
   #ruta-estudio .ruta-instruction { display:grid; gap:6px; padding:12px; background:var(--mint); border-radius:12px; }
   #ruta-estudio .ruta-instruction small { font-size:.95rem; }
   #ruta-estudio .ruta-audio { justify-self:start; }
-  #ruta-estudio .ruta-prompt { font-size:clamp(1.15rem,3vw,1.55rem); font-weight:700; }
+  #ruta-estudio .ruta-prompt { width:100%; padding:12px clamp(10px,3vw,20px); border:1px solid color-mix(in srgb,var(--blue) 35%,var(--blue-soft)); border-radius:12px; background:var(--blue-soft); color:var(--blue); text-align:center; font-size:clamp(1.24rem,4vw,1.8rem); font-weight:800; line-height:1.35; overflow-wrap:anywhere; }
+  #ruta-estudio .ruta-prompt-audio .ruta-actions { justify-content:center; }
+  #ruta-estudio .ruta-prompt-audio { display:grid; gap:5px; text-align:center; }
   #ruta-estudio .ruta-picture { display:inline-grid; width:fit-content; max-width:100%; position:relative; margin:0; background:#fff; border:1px solid var(--edge); border-radius:12px; padding:8px; }
   #ruta-estudio .ruta-picture img { max-width:100%; display:block; width:auto; max-height:185px; border-radius:5px; }
+  #ruta-estudio .ruta-question > .ruta-picture { justify-self:center; }
+  #ruta-estudio .ruta-question > .ruta-picture:not([data-expanded]) { max-width:min(78%,280px); }
+  #ruta-estudio .ruta-picture .ruta-zoom { display:block; position:relative; max-width:100%; padding:0; border:0; border-radius:6px; background:#fff; cursor:zoom-in; }
+  #ruta-estudio .ruta-picture .ruta-zoom[aria-pressed=true] { cursor:zoom-out; }
+  #ruta-estudio .ruta-zoom-mark { display:grid; place-items:center; position:absolute; inset:auto 3px 3px auto; width:22px; height:22px; border-radius:50%; background:#eef5ff; color:#20395e; font-weight:800; pointer-events:none; }
   #ruta-estudio .ruta-picture[data-marker] { padding:0; }
   #ruta-estudio .ruta-picture[data-marker] img { max-height:220px; }
-  #ruta-estudio .ruta-picture i { position:absolute; width:18px; height:18px; margin:-9px; border-radius:50%; background:#e859383d; border:3px solid #bd3c21; }
-  #ruta-estudio .ruta-gallery { display:flex; gap:5px; flex-wrap:wrap; }
+  #ruta-estudio .ruta-picture i { position:absolute; width:18px; height:18px; margin:-9px; border-radius:50%; background:#e859383d; border:3px solid #bd3c21; pointer-events:none; }
+  #ruta-estudio .ruta-gallery { display:flex; gap:5px; justify-content:center; align-items:start; flex-wrap:wrap; }
   #ruta-estudio .ruta-gallery .ruta-picture img { max-height:60px; }
   #ruta-estudio .ruta-gallery .ruta-picture { padding:3px; }
   #ruta-estudio .ruta-gallery .ruta-picture[data-active] { outline:2px solid var(--green); }
-  #ruta-estudio .ruta-answers .ruta-picture { border:0; padding:0; background:transparent; vertical-align:middle; }
-  #ruta-estudio .ruta-answers .ruta-picture img { max-height:95px; }
-  #ruta-estudio .ruta-pair { display:flex; flex-wrap:wrap; gap:8px; }
+  #ruta-estudio .ruta-picture-choice { display:grid; justify-items:center; gap:6px; max-width:100%; }
+  #ruta-estudio .ruta-picture-choice .ruta-picture img { max-height:95px; }
+  #ruta-estudio .ruta-pair { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:start; }
   #ruta-estudio .ruta-pair .ruta-picture img { max-height:95px; }
   #ruta-estudio .ruta-pad { display:block; width:min(100%,480px); height:auto; touch-action:none; color:#183d2b; background:#fff; border:1px solid var(--edge); border-radius:10px; }
   #ruta-estudio .ruta-pad.ruta-handwriting { width:min(100%,690px); height:clamp(190px,35vw,310px); background:repeating-linear-gradient(to bottom,#fff 0,#fff calc(25% - 1px),#b8cde2 calc(25% - 1px),#b8cde2 25%); }
   #ruta-estudio .ruta-review .ruta-pad { max-width:480px; margin:5px 0; touch-action:auto; }
   #ruta-estudio .ruta-review .ruta-handwriting { height:auto; }
-  #ruta-estudio .ruta-bank { display:flex; flex-wrap:wrap; gap:6px; }
+  #ruta-estudio .ruta-bank { display:flex; justify-content:center; flex-wrap:wrap; gap:6px; }
   #ruta-estudio .ruta-bank span { padding:4px 9px; border:1px solid var(--edge); border-radius:8px; background:var(--paper); }
   #ruta-estudio .ruta-review details { border-top:1px solid var(--edge); padding-top:8px; }
   #ruta-estudio .ruta-review summary { cursor:pointer; font-weight:700; }
   #ruta-estudio .ruta-review ol { margin:8px 0; padding-inline-start:26px; }
   #ruta-estudio .ruta-review li { margin-block:8px; }
   #ruta-estudio .ruta-review .ruta-picture img { max-height:75px; }
+  #ruta-estudio .ruta-picture[data-expanded], #ruta-estudio .ruta-picture-choice:has([data-expanded]) { width:min(100%,360px); }
+  #ruta-estudio .ruta-picture[data-expanded] .ruta-zoom { width:100%; }
+  #ruta-estudio .ruta-picture[data-expanded] img { width:100%; height:auto; max-height:none; }
   #ruta-estudio button[data-mode][aria-pressed=true] { background:var(--green); color:var(--on-green); border-color:var(--green); }
   #ruta-estudio button[data-mode][aria-pressed=false] { background:var(--surface); color:var(--ink); border-color:var(--edge); }
   #ruta-estudio { --blue:light-dark(#1d4fa7,#bdd7ff); --blue-soft:light-dark(#deecff,#20395e); --red:light-dark(#a62238,#ffc0c9); --red-soft:light-dark(#ffe4e8,#542735); --yellow:light-dark(#815000,#ffe39a); --yellow-soft:light-dark(#fff0b8,#4b3b18); --orange:light-dark(#9a3a0c,#ffcaad); --orange-soft:light-dark(#ffe2cc,#542f25); --green:light-dark(#1a633d,#baeac8); --mint:light-dark(#def5e5,#244936); --on-accent:light-dark(#fff,#1b2524); --accent:var(--blue); --accent-soft:var(--blue-soft); }
@@ -257,16 +267,16 @@ const sections = {
       ['11-1','habitat','Un lugar donde conviven plantas y animales'], ['11-2','technology','Una computadora'], ['11-3','electricity','Un transformador con un símbolo de electricidad']
     ], ['nonliving','animals','grow','pesticides','light bulb','plants','clouds','water','weather','technology','electricity','habitat']) },
     { title:['Complete the sentences','Completa las oraciones'], directions:['Read or listen. Choose the word that completes the sentence.','Lee o escucha. Elige la palabra que completa la oración.'], items: match([
-      ['There are 8 ___ in the Solar System.','planets'], ['Plants ___ water and sunlight to live.','need'], ['I wear a helmet to ___ my head.','protect'],
-      ['I ___ by airplane.','travel'], ['It started to ___, so I used my umbrella.','rain'], ['There are lots of ___ in the sky.','stars']
+      ['There are 8 ___ in the Solar System.','planets','Hay ocho ___ en el sistema solar.'], ['Plants ___ water and sunlight to live.','need','Las plantas ___ agua y luz del sol para vivir.'], ['I wear a helmet to ___ my head.','protect','Uso un casco para ___ mi cabeza.'],
+      ['I ___ by airplane.','travel','Yo ___ en avión.'], ['It started to ___, so I used my umbrella.','rain','Empezó a ___, así que usé mi paraguas.'], ['There are lots of ___ in the sky.','stars','Hay muchas ___ en el cielo.']
     ], ['stars','protect','planets','rain','need','travel']) },
-    { title:['Words and definitions','Palabras y definiciones'], directions:['Read or listen to the definition. Choose the matching word.','Lee o escucha la definición. Elige la palabra que corresponde.'], items: match([
-      ['The time when the Sun is up.','day'], ['Air that moves outside.','wind'], ['The time when it is dark outside.','night'],
-      ['The object that we see in the sky at night.','moon'], ['The star that gives us light and heat.','sun']
+    { title:['Words and definitions','Palabras y definiciones'], audioLabel:'la definición', directions:['Read or listen to the definition. Choose the matching word.','Lee o escucha la definición. Elige la palabra que corresponde.'], items: match([
+      ['The time when the Sun is up.','day','El tiempo en que el sol está en el cielo.'], ['Air that moves outside.','wind','Aire que se mueve al aire libre.'], ['The time when it is dark outside.','night','El tiempo en que está oscuro afuera.'],
+      ['The object that we see in the sky at night.','moon','El objeto que vemos en el cielo por la noche.'], ['The star that gives us light and heat.','sun','La estrella que nos da luz y calor.']
     ], ['sun','night','moon','day','wind']) }
   ],
   language: [
-    { title:['Nouns','Sustantivos'], directions:['Choose the correct answer.','Elige la respuesta correcta.'], items: match([['What is a noun?','A person, place, animal or thing']], ['A describing word','A person, place, animal or thing','An action word']) },
+    { title:['Nouns','Sustantivos'], directions:['Choose the correct answer.','Elige la respuesta correcta.'], items: match([['What is a noun?','A person, place, animal or thing','¿Qué es un sustantivo?']], ['A describing word','A person, place, animal or thing','An action word']) },
     { title:['Types of nouns','Tipos de sustantivos'], directions:['Look at the picture. Choose the type of noun.','Mira la imagen. Elige el tipo de sustantivo.'], items: pictures([
       ['2-1','thing','Una fresa'],['2-3','thing','Un pincel'],['2-2','place','Un baño'],['2-4','animal','Un pájaro'],['2-5','person','Un bombero'],['2-6','thing','Un zapato'],['2-7','person','Una persona con libros'],['2-8','place','Una casa'],['2-9','animal','Un flamenco']
     ], ['person','place','thing','animal']) },
@@ -274,52 +284,52 @@ const sections = {
       ['3-1','singular','Una manzana'],['3-2','plural','Dos osos'],['3-3','plural','Tres lápices'],['3-4','singular','Una pelota'],['3-5','singular','Un pato'],['3-6','singular','Un sacapuntas'],['3-7','plural','Cuatro tijeras'],['3-8','singular','Un gato'],['3-9','singular','Una mochila']
     ], ['singular','plural']) },
     { title:['Singular and plural · Sentences','Singular y plural · Oraciones'], directions:['Is the underlined noun singular or plural?','¿El sustantivo subrayado es singular o plural?'], items: match([
-      ['The *books* are on the shelf.','plural'], ['The *apple* is sweet.','singular'], ['The *cars* are in the house.','plural'], ['The *kids* play in the park.','plural'], ['The orange *cat* is sleeping.','singular'], ['Maria likes pink *flowers*.','plural']
+      ['The *books* are on the shelf.','plural','Los libros están en el estante.'], ['The *apple* is sweet.','singular','La manzana es dulce.'], ['The *cars* are in the house.','plural','Los coches están en la casa.'], ['The *kids* play in the park.','plural','Los niños juegan en el parque.'], ['The orange *cat* is sleeping.','singular','El gato naranja está durmiendo.'], ['Maria likes pink *flowers*.','plural','A María le gustan las flores rosas.']
     ], ['singular','plural']) },
     { title:['Common and proper nouns','Sustantivos comunes y propios'], directions:['Decide whether each word is a common noun or a proper noun.','Elige si cada palabra es un sustantivo común o propio.'], items: match([
       ['Mexico','proper noun'],['shoe','common noun'],['Friday','proper noun'],['tree','common noun'],['Carlos','proper noun'],['Renata','proper noun'],['bus','common noun'],['Christmas','proper noun'],['apple','common noun'],['March','proper noun'],['chair','common noun'],['Disneyland','proper noun']
     ], ['common noun','proper noun']) },
     { title:['Action verbs','Verbos de acción'], directions:['Choose the action verb that completes the sentence.','Elige el verbo de acción que completa la oración.'], items: match([
-      ['I ___ a heart in my book.','draw'], ['They ___ all day in the park.','play'], ['The children ___ a tower with blocks.','build'], ['I ___ with my friend by phone.','talk'], ['They ___ super fast.','run'], ['José and Andrea ___ with watercolors and a paintbrush.','paint'], ['I ___ my name on the homework.','write'], ['I always ___ books in Scholastic.','read']
+      ['I ___ a heart in my book.','draw','Yo ___ un corazón en mi libro.'], ['They ___ all day in the park.','play','Ellos ___ todo el día en el parque.'], ['The children ___ a tower with blocks.','build','Los niños ___ una torre con bloques.'], ['I ___ with my friend by phone.','talk','Yo ___ con mi amigo por teléfono.'], ['They ___ super fast.','run','Ellos ___ rapidísimo.'], ['José and Andrea ___ with watercolors and a paintbrush.','paint','José y Andrea ___ con acuarelas y un pincel.'], ['I ___ my name on the homework.','write','Yo ___ mi nombre en la tarea.'], ['I always ___ books in Scholastic.','read','Siempre ___ libros en Scholastic.']
     ], ['draw','paint','write','run','play','build','read','talk']) },
     { title:['Verb to be','Verbo to be'], directions:['Complete the sentence with am, is or are.','Completa la oración con am, is o are.'], items: match([
-      ['I ___ happy.','am'], ['She ___ from Mexico.','is'], ['They ___ my brothers.','are'], ['I ___ tall.','am'], ['I ___ hungry!','am'], ['We ___ young.','are'], ['It ___ rainy.','is']
+      ['I ___ happy.','am','Yo ___ feliz.'], ['She ___ from Mexico.','is','Ella ___ de México.'], ['They ___ my brothers.','are','Ellos ___ mis hermanos.'], ['I ___ tall.','am','Yo ___ alto.'], ['I ___ hungry!','am','¡Yo ___ hambre!'], ['We ___ young.','are','Nosotros ___ jóvenes.'], ['It ___ rainy.','is','El día ___ lluvioso.']
     ], ['am','is','are']) }
   ],
   reading: [
-    { title:['Setting','Lugar y tiempo'], directions:['Choose the correct answer.','Elige la respuesta correcta.'], items: match([['What is the setting of a story?','Place and time']], ['Place and time','People or animals']) },
-    { title:['Characters','Personajes'], directions:['Choose the correct answer.','Elige la respuesta correcta.'], items: match([['What are the characters of a story?','People or animals']], ['Place and time','People or animals']) },
+    { title:['Setting','Lugar y tiempo'], directions:['Choose the correct answer.','Elige la respuesta correcta.'], items: match([['What is the setting of a story?','Place and time','¿Qué es el escenario de un cuento?']], ['Place and time','People or animals']) },
+    { title:['Characters','Personajes'], directions:['Choose the correct answer.','Elige la respuesta correcta.'], items: match([['What are the characters of a story?','People or animals','¿Qué son los personajes de un cuento?']], ['Place and time','People or animals']) },
     { title:['Character or setting?','¿Personaje o lugar?'], directions:['Look at each picture. Decide whether it shows a character or a setting.','Mira cada imagen. Elige si muestra un personaje o un lugar.'], items: pictures([
       ['6-1','character','Una reina'],['6-2','setting','Una casa'],['6-3','character','Una doctora'],['6-4','setting','Un castillo'],['6-5','setting','Un parque'],['6-6','character','Un lobo']
     ], ['character','setting']) },
-    { title:['The Red Ball','The Red Ball'], directions:['Read the story and answer the questions.','Lee el cuento y responde las preguntas.'], story:'Rina has a red ball. She plays in the garden. Her friend Ali also plays with her. They are happy.', illustration:['7-5','Una niña juega con una pelota roja en el jardín'], items:[
-      ...match([['Who are the characters in the story?','Rina and Ali']], ['Maria','Rina and Ali','Max']),
-      ...match([['Where does the story take place?','garden']], ['garden','school','house'])
+    { title:['The Red Ball','The Red Ball'], directions:['Read the story and answer the questions.','Lee el cuento y responde las preguntas.'], story:'Rina has a red ball. She plays in the garden. Her friend Ali also plays with her. They are happy.', storySpanish:'Rina tiene una pelota roja. Juega en el jardín. Su amigo Ali también juega con ella. Están felices.', illustration:['7-5','Una niña juega con una pelota roja en el jardín'], items:[
+      ...match([['Who are the characters in the story?','Rina and Ali','¿Quiénes son los personajes del cuento?']], ['Maria','Rina and Ali','Max']),
+      ...match([['Where does the story take place?','garden','¿Dónde ocurre el cuento?']], ['garden','school','house'])
     ] },
     { title:['Order the events','Ordena los sucesos'], directions:['Look at each scene. Choose its place in the story, from 1 to 4.','Mira cada escena. Elige qué lugar ocupa en la historia, del 1 al 4.'], items:pictures([
       ['7-1','1','Una niña siembra una semilla'],['7-2','2','La niña riega la tierra'],['7-3','4','La niña observa la planta crecida'],['7-4','3','La semilla empieza a brotar']
     ], ['1','2','3','4'], { gallery:['7-1','7-2','7-3','7-4'] }) },
-    { title:['The Little Cat','The Little Cat'], directions:['Read the story and answer the questions.','Lee el cuento y responde las preguntas.'], story:'I see a little cat. The cat is brown. The cat has a red ball. The cat likes to play. The cat is happy.', items:[
-      ...match([['What do you see?','Cat']], ['Dog','Cat','Mouse']), ...match([['What color is the cat?','Brown']], ['White','Red','Brown']),
-      ...match([['What does the cat have?','A ball']], ['A ball','A sock','A hat']), ...match([['What does the cat like to do?','Play']], ['Nap','Play','Eat'])
+    { title:['The Little Cat','The Little Cat'], directions:['Read the story and answer the questions.','Lee el cuento y responde las preguntas.'], story:'I see a little cat. The cat is brown. The cat has a red ball. The cat likes to play. The cat is happy.', storySpanish:'Veo un gatito. El gato es café. Tiene una pelota roja. Le gusta jugar. Está feliz.', items:[
+      ...match([['What do you see?','Cat','¿Qué ves?']], ['Dog','Cat','Mouse']), ...match([['What color is the cat?','Brown','¿De qué color es el gato?']], ['White','Red','Brown']),
+      ...match([['What does the cat have?','A ball','¿Qué tiene el gato?']], ['A ball','A sock','A hat']), ...match([['What does the cat like to do?','Play','¿Qué le gusta hacer al gato?']], ['Nap','Play','Eat'])
     ] },
     { title:['Cause and effect','Causa y efecto'], directions:['Read the cause. Choose the best effect.','Lee la causa. Elige el efecto que corresponde.'], items:[
-      ...match([['The dog saw a squirrel.','So it barked and chased it.']], ['So it barked and chased it.','So it fell asleep.']),
-      ...match([["It’s Rob’s birthday!",'So Mom baked a cake.']], ['So Mom baked a cake.','So Mom scolded him.']),
-      ...match([['The kids are on a field trip at the zoo.','So they saw a lion.']], ['So they took a math test.','So they saw a lion.'])
+      ...match([['The dog saw a squirrel.','So it barked and chased it.','El perro vio una ardilla.']], ['So it barked and chased it.','So it fell asleep.']),
+      ...match([["It’s Rob’s birthday!",'So Mom baked a cake.','¡Es el cumpleaños de Rob!']], ['So Mom baked a cake.','So Mom scolded him.']),
+      ...match([['The kids are on a field trip at the zoo.','So they saw a lion.','Los niños están de excursión en el zoológico.']], ['So they took a math test.','So they saw a lion.'])
     ] }
   ],
   composition: [
     { title:['Capital letters and periods','Mayúsculas y puntos'], directions:['Choose the sentence with the correct capital letter and period.','Elige la oración con la mayúscula y el punto correctos.'], write:['Rewrite the sentence by hand. Use a capital letter and a period.','Vuelve a escribir la oración a mano. Usa mayúscula inicial y punto final.'], items:[
-      ...match([['i am happy','I am happy.']], ['i am happy.','I am happy','I am happy.']),
-      ...match([['she plays in the park','She plays in the park.']], ['She plays in the park.','She plays in the park','she plays in the park.']),
-      ...match([['we love pizza','We love pizza.']], ['We love pizza','we love pizza.','We love pizza.'])
+      ...match([['i am happy','I am happy.','Estoy feliz.']], ['i am happy.','I am happy','I am happy.']),
+      ...match([['she plays in the park','She plays in the park.','Ella juega en el parque.']], ['She plays in the park.','She plays in the park','she plays in the park.']),
+      ...match([['we love pizza','We love pizza.','Nos encanta la pizza.']], ['We love pizza','we love pizza.','We love pizza.'])
     ].map(item => ({...item, hideExamBank:true})) },
     { title:['Put the words in order','Ordena las palabras'], directions:['Tap the words in the order that makes a sentence.','Toca las palabras en el orden que forma una oración.'], write:['Use the words to write a complete sentence by hand.','Usa las palabras para escribir una oración completa a mano.'], items:[
       { options:['run','I','fast.'], answer:'I run fast.', order:true }, { options:['is','green.','The','tree'], answer:'The tree is green.', order:true }
     ] },
     { title:['Describing words','Palabras que describen'], directions:['Choose the best describing word for each sentence.','Elige la palabra que mejor completa cada oración.'], items: match([
-      ['The apple is ___.','red'],['The sun is ___.','yellow'],['The sky is ___.','blue'],['The star is ___.','shiny'],['My dog is missing. I feel ___.','sad'],['I win the race. I feel ___.','happy'],['The giraffe is ___.','tall'],['The mouse is ___.','small']
+      ['The apple is ___.','red','La manzana es ___.'],['The sun is ___.','yellow','El sol es ___.'],['The sky is ___.','blue','El cielo es ___.'],['The star is ___.','shiny','La estrella es ___.'],['My dog is missing. I feel ___.','sad','Mi perro se perdió. Me siento ___.'],['I win the race. I feel ___.','happy','Gané la carrera. Me siento ___.'],['The giraffe is ___.','tall','La jirafa es ___.'],['The mouse is ___.','small','El ratón es ___.']
     ], ['red','happy','sad','blue','yellow','shiny','tall','small']) }
   ],
   science: [
@@ -334,7 +344,7 @@ const sections = {
       ['14-1','flower','Se señala la flor'],['14-1','leaf','Se señala la hoja'],['14-1','stem','Se señala el tallo'],['14-1','seed','Se señala la semilla'],['14-1','root','Se señala la raíz']
     ], ['seed','stem','flower','root','leaf']).map((item, index) => ({...item, marker:[[50,26],[25,53],[50,65],[44,86],[52,94]][index]})) },
     { title:['What living things need','Qué necesitan los seres vivos'], directions:['Draw on the screen. Show your drawing to a parent when you finish.','Dibuja en la pantalla. Muéstrale el dibujo a un adulto cuando termines.'], items:[
-      {text:'Draw what animals need to survive.', drawing:true}, {text:'Draw what humans need to survive.', drawing:true}, {text:'Draw what plants need to survive.', drawing:true}
+      {text:'Draw what animals need to survive.', spanish:'Dibuja lo que los animales necesitan para sobrevivir.', drawing:true}, {text:'Draw what humans need to survive.', spanish:'Dibuja lo que las personas necesitan para sobrevivir.', drawing:true}, {text:'Draw what plants need to survive.', spanish:'Dibuja lo que las plantas necesitan para sobrevivir.', drawing:true}
     ] },
     { title:['Weather','El clima'], directions:['Look at the picture. Choose the correct weather word.','Mira la imagen. Elige la palabra que corresponde al clima.'], items: pictures([
       ['15-1','sunny','Un sol'],['15-2','rainy','Una nube con gotas de lluvia'],['15-3','cloudy','Varias nubes'],['15-4','windy','Viento que mueve hojas'],['15-5','snowy','Copos de nieve'],['15-6','stormy','Una nube con rayos']
@@ -346,7 +356,7 @@ const sections = {
 };
 
 function match(rows, options) {
-  return rows.map(([text, answer]) => ({text, answer, options}));
+  return rows.map(([text, answer, spanish]) => ({text, answer, options, spanish}));
 }
 
 function pictures(rows, options, properties = {}) {
@@ -381,11 +391,11 @@ const copy = {
   empty:['This block has no activities yet.','Todavía no hay actividades cargadas para este bimestre.'],
   studyCopy:['Choose a subject and work through every section of the guide.','Elige una materia y resuelve cada sección de la guía.'],
   examCopy:['Choose a subject. Complete the exercises, then review your work with a parent.','Elige una materia. Completa los ejercicios y revisa tu trabajo con un adulto al terminar.'],
-  listenDirections:['Listen in English','Escuchar en inglés'], listenSpanish:['Spanish','Español'], listen:['Listen','Escuchar'],
-  listenStory:['Listen to the story','Escuchar el cuento'], noAudio:['Audio is unavailable in this browser.','El audio no está disponible en este navegador.'],
+  listenDirections:['Listen in English','Escuchar en inglés'], listenSpanish:['Spanish','Español'],
+  noAudio:['Audio is unavailable in this browser.','El audio no está disponible en este navegador.'],
   tapAudio:['Tap Listen in English to hear the directions.','Toca «Escuchar en inglés» para oír la consigna.'],
   next:['Next →','Siguiente →'], nextSection:['Next section →','Siguiente sección →'], prev:['← Previous','← Anterior'],
-  finish:['Finish →','Terminar →'], bank:['Word bank','Banco de palabras'], listenBlank:['blank','blank'],
+  finish:['Finish →','Terminar →'], bank:['Word bank','Banco de palabras'],
   finished:['Study Time complete','Terminaste Study Time'], examFinished:['Practice Quiz complete','Terminaste el Practice Quiz'],
   results:['Results summary','Resumen de resultados'], completed:['Completed','Completados'], studyCorrect:['Correct','Aciertos'], studyIncorrect:['Incorrect','Errores'],
   pending:['To review','Por revisar'], confirmed:['Correct','Correctos'], needsPractice:['Needs practice','Para repasar'],
@@ -442,31 +452,95 @@ function button(text, action, className = 'ruta-secondary') {
 }
 
 function stopAudio() {
-  if (audio) window.speechSynthesis?.cancel();
+  if (!audio) return;
+  clearTimeout(audio.pauseTimer);
   audio = null;
+  window.speechSynthesis?.cancel();
 }
 
-function speak(text, locale = 'en-US', automatic = false) {
+function speak(text, locale = 'en-US', automatic = false, onComplete) {
   const notice = find('audio-notice');
   if (notice) notice.textContent = '';
-  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+  const voices = window.speechSynthesis;
+  if (!voices || typeof SpeechSynthesisUtterance === 'undefined') {
     if (notice) notice.textContent = t('noAudio');
     return;
   }
   stopAudio();
-  const utterance = new SpeechSynthesisUtterance(text.replaceAll('___', t('listenBlank')).replaceAll('*',''));
-  utterance.lang = locale;
-  utterance.rate = 0.83;
-  utterance.onerror = (event) => {
-    if (audio !== utterance || !notice || ['interrupted','canceled'].includes(event.error)) return;
-    notice.textContent = t(automatic && event.error === 'not-allowed' ? 'tapAudio' : 'noAudio');
-  };
-  audio = utterance;
-  window.speechSynthesis.speak(utterance);
+  const parts = text.replaceAll('*','').split('___').map(part => part.trim());
+  const playback = {};
+  audio = playback;
+
+  function finishPart(index) {
+    if (audio !== playback) return;
+    if (index < parts.length - 1) {
+      playback.pauseTimer = setTimeout(() => playPart(index + 1), 500);
+    } else {
+      audio = null;
+      onComplete?.();
+    }
+  }
+
+  function playPart(index) {
+    if (audio !== playback) return;
+    const part = parts[index];
+    if (!/[\p{L}\p{N}]/u.test(part)) {
+      finishPart(index);
+      return;
+    }
+    const utterance = new SpeechSynthesisUtterance(part);
+    utterance.lang = locale;
+    utterance.rate = locale.startsWith('en') ? 0.68 : 0.83;
+    utterance.onend = () => finishPart(index);
+    utterance.onerror = (event) => {
+      if (audio !== playback) return;
+      audio = null;
+      if (!notice || ['interrupted','canceled'].includes(event.error)) return;
+      notice.textContent = t(automatic && event.error === 'not-allowed' ? 'tapAudio' : 'noAudio');
+    };
+    playback.utterance = utterance;
+    voices.speak(utterance);
+  }
+
+  playPart(0);
 }
 
 function audioButton(key, text, locale, primary = false) {
   return button(`▶ ${t(key)}`, () => speak(text, locale), `${primary ? 'ruta-primary' : 'ruta-secondary'} ruta-audio`);
+}
+
+function promptAudio(text, spanish, key, label = 'el texto') {
+  const controls = node('div', '', 'ruta-prompt-audio');
+  const actions = node('div', '', 'ruta-actions');
+  const record = state.record;
+  const count = () => record.audioCounts?.[key] || 0;
+  const english = button(`▶ Escuchar ${label} en inglés`, () => speak(text, 'en-US', false, () => {
+    if (!spanish || count() >= 3) return;
+    record.audioCounts ||= {};
+    record.audioCounts[key] = count() + 1;
+    update();
+    persist();
+  }), 'ruta-secondary ruta-audio');
+  actions.append(english);
+  controls.append(actions);
+  if (!spanish) return controls;
+  const translation = button(`▶ Escuchar ${label} en español`, () => speak(spanish, 'es-MX'), 'ruta-secondary ruta-audio');
+  const status = node('small');
+  status.setAttribute('role','status');
+  status.id = `ruta-audio-status-${key.replace(':','-')}`;
+  english.setAttribute('aria-describedby', status.id);
+  translation.setAttribute('aria-describedby', status.id);
+  actions.append(translation);
+  controls.append(status);
+
+  function update() {
+    const completed = count();
+    translation.disabled = completed < 3;
+    status.textContent = completed < 3 ? `Escuchas en inglés para activar el español: ${completed}/3.` : 'Audio en español disponible.';
+  }
+
+  update();
+  return controls;
 }
 
 function promptText(text) {
@@ -478,19 +552,30 @@ function promptText(text) {
   return paragraph;
 }
 
-function picture(key, alt, marker, tag = 'figure') {
-  const figure = node(tag, '', 'ruta-picture');
+function picture(key, alt, marker) {
+  const figure = node('figure', '', 'ruta-picture');
   const image = node('img');
   image.src = images[key];
   image.alt = alt;
-  figure.append(image);
+  const zoomMark = node('span', '+', 'ruta-zoom-mark');
+  zoomMark.setAttribute('aria-hidden','true');
+  const zoom = button('', () => {
+    const expanded = figure.toggleAttribute('data-expanded');
+    zoom.setAttribute('aria-pressed', String(expanded));
+    zoomMark.textContent = expanded ? '−' : '+';
+  }, 'ruta-zoom');
+  zoom.lang = 'es';
+  zoom.setAttribute('aria-label', `Ampliar imagen: ${alt}`);
+  zoom.setAttribute('aria-pressed','false');
+  zoom.append(image, zoomMark);
+  figure.append(zoom);
   if (marker) {
     figure.dataset.marker = '';
     const dot = node('i');
     dot.style.left = `${marker[0]}%`;
     dot.style.top = `${marker[1]}%`;
     dot.setAttribute('aria-hidden','true');
-    figure.append(dot);
+    zoom.append(dot);
   }
   return figure;
 }
@@ -684,7 +769,7 @@ function render() {
     if (section.illustration) question.append(picture(...section.illustration));
     const story = node('p', section.story, 'ruta-context');
     story.lang = 'en';
-    question.append(story, audioButton('listenStory', section.story));
+    question.append(story, promptAudio(section.story, section.storySpanish, `story:${sectionIndex}`, 'el cuento'));
   }
   if (item.gallery) {
     const gallery = node('div', '', 'ruta-gallery');
@@ -697,7 +782,10 @@ function render() {
     question.append(gallery);
   }
   if (item.image) question.append(picture(item.image, item.alt, item.marker));
-  if (item.text) question.append(promptText(item.text), audioButton('listen', item.text));
+  if (item.text) {
+    const label = section.audioLabel || (item.text.includes('___') || item.hideExamBank ? 'la oración' : 'el texto');
+    question.append(promptText(item.text), promptAudio(item.text, item.spanish, `prompt:${record.index}`, label));
+  }
   if (item.drawing) renderInkPad(saved, true);
   else if (exam) renderWriting(item, saved);
   else if (item.order) renderOrder(item, saved);
@@ -718,21 +806,25 @@ function renderChoices(item, saved) {
   group.lang = 'en';
   for (const option of item.options) {
     const control = button(option, () => {
-      for (const peer of group.children) {
+      for (const peer of group.querySelectorAll('[data-choice]')) {
         peer.setAttribute('aria-pressed',String(peer === control));
         delete peer.dataset.answer;
       }
       selectedAnswer = option;
       next.hidden = false;
     });
+    control.dataset.choice = '';
     control.setAttribute('aria-pressed',String(option === saved));
     control.disabled = Boolean(saved);
     if (item.pair) {
       const [image, , alt] = item.pair.find(([, word]) => word === option);
-      control.replaceChildren(picture(image, alt, null, 'span'));
-      control.setAttribute('aria-label', option);
-    }
-    group.append(control);
+      const card = node('div', '', 'ruta-picture-choice');
+      control.lang = 'es';
+      control.textContent = 'Elegir esta imagen';
+      control.setAttribute('aria-label', `Elegir imagen: ${alt}`);
+      card.append(picture(image, alt), control);
+      group.append(card);
+    } else group.append(control);
   }
   question.append(group);
 }
@@ -1233,14 +1325,14 @@ next.addEventListener('click', () => {
   const kind = correct ? 'correct' : 'retry';
   saveAnswer(selectedAnswer, encouragementMessage(kind), kind);
   for (const control of question.querySelectorAll('button')) control.disabled = true;
-  const selected = question.querySelector('.ruta-answers [aria-pressed=true]');
+  const selected = question.querySelector('.ruta-answers [data-choice][aria-pressed=true]');
   if (selected) selected.dataset.answer = kind;
   next.disabled = true;
   prev.disabled = true;
   feedbackTimer = setTimeout(() => {
     feedbackTimer = undefined;
     advanceQuestion();
-  }, 3000);
+  }, 1500);
 });
 prev.addEventListener('click', () => {
   state.record.index -= 1;
