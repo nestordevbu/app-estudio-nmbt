@@ -31,6 +31,7 @@
           <div class="ruta-actions">
             <button class="ruta-primary" data-mode="study" aria-pressed="true" lang="en" type="button">Study Time</button>
             <button class="ruta-secondary" data-mode="exam" aria-pressed="false" data-label="exam" lang="en" type="button">Practice Quiz</button>
+            <button class="ruta-secondary" data-open-results lang="en" type="button">Results Board</button>
           </div>
         </div>
         <div class="ruta-art" aria-hidden="true"><span class="ruta-sparkle">✦</span><span class="ruta-flash">☁️</span><span class="ruta-flash ruta-flash-main">🌱</span><span class="ruta-flash ruta-flash-last">💡</span></div>
@@ -47,6 +48,11 @@
         <p class="ruta-reset-status" data-reset-status role="status"></p>
       </section>
     </div>
+    <section class="ruta-panel ruta-board" data-results-board hidden aria-labelledby="ruta-board-title">
+      <button class="ruta-secondary" data-results-back type="button">← Inicio</button>
+      <h1 id="ruta-board-title" tabindex="-1" lang="en">Results Board</h1>
+      <div data-results-subjects class="ruta-board-subjects"></div>
+    </section>
     <section class="ruta-panel" data-empty hidden><h1 data-label="firstBlock">Bimestre 1</h1><p data-label="empty">Todavía no hay actividades cargadas para este bimestre.</p><button class="ruta-primary" data-current data-label="returnCurrent" type="button">Volver al bimestre 2</button></section>
     <section class="ruta-panel" data-mission hidden aria-labelledby="ruta-mission-title">
       <div class="ruta-mission-top"><button class="ruta-secondary" data-back data-label="home" type="button">← Inicio</button><span data-count></span></div>
@@ -215,6 +221,19 @@
   #ruta-estudio .ruta-reset-dialog::backdrop { background:#0c1723a6; }
   #ruta-estudio .ruta-reset-dialog p { margin:8px 0 12px; }
   #ruta-estudio .ruta-reset-confirm { color:var(--on-accent); border-color:var(--red); background:var(--red); font-weight:800; }
+  #ruta-estudio .ruta-board-subjects { width:100%; min-width:0; display:grid; gap:9px; }
+  #ruta-estudio .ruta-board-subject { border:1px solid var(--edge); border-radius:12px; background:var(--paper); }
+  #ruta-estudio .ruta-board-subject summary { padding:10px 12px; cursor:pointer; color:var(--accent); font-weight:800; }
+  #ruta-estudio .ruta-board-subject summary small { margin-left:8px; font-weight:400; }
+  #ruta-estudio .ruta-board-modes { display:grid; gap:12px; padding:2px 12px 12px; }
+  #ruta-estudio .ruta-board-mode { display:grid; gap:8px; align-items:start; }
+  #ruta-estudio .ruta-board-mode button { justify-self:start; }
+  #ruta-estudio .ruta-board h3 { margin:0; font-size:1rem; }
+  #ruta-estudio .ruta-board-details { padding:12px; border-radius:10px; background:var(--accent-soft); display:grid; gap:8px; }
+  #ruta-estudio .ruta-board-table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:.84rem; }
+  #ruta-estudio .ruta-board-table :is(th,td) { text-align:right; padding:6px 2px; border-bottom:1px solid var(--edge); overflow-wrap:anywhere; }
+  #ruta-estudio .ruta-board-table th:first-child { text-align:left; width:43%; }
+  #ruta-estudio .ruta-board-table tfoot { font-weight:800; }
   @media(max-width:600px) { #ruta-estudio .ruta-signature img { aspect-ratio:1100 / 619; } }
   @media(max-width:680px) { #ruta-estudio .ruta-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
   @media(max-width:470px) { #ruta-estudio .ruta-hero { grid-template-columns:1fr; } #ruta-estudio .ruta-art { padding:6px 0; } #ruta-estudio .ruta-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
@@ -373,6 +392,8 @@ const copy = {
 };
 const displayNames = { vocabulary:'Vocabulary', composition:'Composition', language:'Language', reading:'Reading', science:'Science' };
 const sessions = {};
+const attemptHistory = {};
+const resultsBoard = find('results-board');
 const themeControl = find('theme-toggle');
 const resetDialog = find('reset-dialog');
 const resetControls = [...root.querySelectorAll('[data-reset]')];
@@ -462,7 +483,7 @@ function picture(key, alt, marker, tag = 'figure') {
 }
 
 function persist() {
-  const snapshot = {privateContent:{sessions, mode, theme:root.dataset.theme}};
+  const snapshot = {privateContent:{sessions, attemptHistory, mode, theme:root.dataset.theme}};
   if (window.openai?.setWidgetState) {
     window.openai.setWidgetState(snapshot).catch(() => {});
     return;
@@ -478,7 +499,8 @@ function setTheme(theme) {
 }
 
 function resetKeys(target) {
-  return target === 'all' ? Object.keys(sessions) : [`study:${target}`, `exam:${target}`].filter(key => Object.hasOwn(sessions, key));
+  const keys = target === 'all' ? new Set([...Object.keys(sessions), ...Object.keys(attemptHistory)]) : [`study:${target}`, `exam:${target}`];
+  return [...keys].filter(key => Object.hasOwn(sessions, key) || Object.hasOwn(attemptHistory, key));
 }
 
 function showReaction(message = '', kind) {
@@ -501,6 +523,7 @@ function showHome() {
   home.hidden = !isCurrent;
   find('empty').hidden = isCurrent;
   mission.hidden = true;
+  resultsBoard.hidden = true;
   find('reset-status').textContent = '';
   root.dataset.mode = mode;
   find('hero-title').textContent = mode === 'study' ? 'Study Time' : t('exam');
@@ -557,15 +580,16 @@ function localize() {
   else showHome();
 }
 
-function start(subject) {
-  const key = `${mode}:${subject}`;
+function start(subject, attemptMode = mode) {
+  const key = `${attemptMode}:${subject}`;
   const record = sessions[key] || {index:0, answers:[], done:false, seed:Math.floor(Math.random() * 2 ** 32)};
   record.grades ||= [];
-  state = {subject, mode, key, rows:list(subject, record.seed), sectionIndex:null, record};
+  state = {subject, mode:attemptMode, key, rows:list(subject, record.seed), sectionIndex:null, record};
   sessions[key] = record;
   persist();
   mission.dataset.tone = subject;
   home.hidden = true;
+  resultsBoard.hidden = true;
   mission.hidden = false;
   render();
   focusQuestion();
@@ -851,7 +875,7 @@ function renderWriting(item, saved) {
 }
 
 function showResult() {
-  const { mode: completedMode, rows, record, subject } = state;
+  const { mode: completedMode, rows, record, subject, key } = state;
   const exam = completedMode === 'exam';
   title.textContent = t(exam ? 'examFinished' : 'finished');
   find('count').textContent = `${rows.length}/${rows.length}`;
@@ -895,8 +919,15 @@ function showResult() {
   }
   review.append(summary, parent);
   review.append(button(t('startOver'), () => {
-    delete sessions[state.key];
-    start(subject);
+    const attempt = summarizeAttempt(rows, record, exam, subject);
+    const previous = attemptHistory[key];
+    attemptHistory[key] = {
+      count:(previous?.count || 0) + 1,
+      totals:combineResults([previous?.totals || emptyResults(), attempt.totals]),
+      latest:attempt
+    };
+    delete sessions[key];
+    start(subject, completedMode);
   }));
 }
 
@@ -921,28 +952,137 @@ function reviewControl(index, record, refreshSummary) {
   return field;
 }
 
-function renderResultMetrics(metrics, rows, record, exam) {
-  const counts = [['completed', `${record.answers.filter(Boolean).length}/${rows.length}`]];
-  let studyCorrect = 0;
-  let studyIncorrect = 0;
-  let pending = 0;
-  let confirmed = 0;
-  let practice = 0;
-  for (const [index, {item}] of rows.entries()) {
+function emptyResults() {
+  return {completed:0, studyCorrect:0, studyIncorrect:0, pending:0, confirmed:0, practice:0};
+}
+
+function combineResults(results) {
+  const total = emptyResults();
+  for (const counts of results) for (const key of Object.keys(total)) total[key] += counts[key];
+  return total;
+}
+
+function summarizeAttempt(rows, record, exam, subject) {
+  const bySection = sections[subject].map(() => emptyResults());
+  for (const [index, {item, sectionIndex}] of rows.entries()) {
+    const counts = bySection[sectionIndex];
+    if (!record.answers[index]) continue;
+    counts.completed++;
     if (exam || item.drawing) {
-      if (record.grades[index] === 'correct') confirmed++;
-      else if (record.grades[index] === 'practice') practice++;
-      else pending++;
-    } else if (record.answers[index] === item.answer) studyCorrect++;
-    else if (record.answers[index]) studyIncorrect++;
+      if (record.grades?.[index] === 'correct') counts.confirmed++;
+      else if (record.grades?.[index] === 'practice') counts.practice++;
+      else counts.pending++;
+    } else if (record.answers[index] === item.answer) counts.studyCorrect++;
+    else counts.studyIncorrect++;
   }
-  if (!exam) counts.push(['studyCorrect', studyCorrect], ['studyIncorrect', studyIncorrect]);
-  if (exam || pending || confirmed || practice) counts.push(['pending', pending], ['confirmed', confirmed], ['needsPractice', practice]);
+  return {bySection, totals:combineResults(bySection), completedAt:record.completedAt};
+}
+
+function renderResultMetrics(metrics, rows, record, exam) {
+  const {totals} = summarizeAttempt(rows, record, exam, state.subject);
+  const counts = [['completed', `${totals.completed}/${rows.length}`]];
+  if (!exam) counts.push(['studyCorrect', totals.studyCorrect], ['studyIncorrect', totals.studyIncorrect]);
+  if (exam || totals.pending || totals.confirmed || totals.practice) counts.push(['pending', totals.pending], ['confirmed', totals.confirmed], ['needsPractice', totals.practice]);
   metrics.replaceChildren(...counts.map(([label, value]) => {
     const metric = node('div');
     metric.append(node('dt', t(label)), node('dd', String(value)));
     return metric;
   }));
+}
+
+function printableResults(counts) {
+  return [counts.completed, counts.studyCorrect + counts.confirmed, counts.studyIncorrect + counts.practice, counts.pending];
+}
+
+function accumulatedResults(title, attempts, totals) {
+  const summary = node('div', '', 'ruta-board-details');
+  const metrics = node('dl', '', 'ruta-metrics');
+  const values = [attempts, ...printableResults(totals)];
+  for (const [index, label] of ['Intentos','Hechos','Aciertos','Para repasar','Por revisar'].entries()) {
+    const metric = node('div');
+    metric.append(node('dt', label), node('dd', String(values[index])));
+    metrics.append(metric);
+  }
+  summary.append(node('strong', title), metrics);
+  return summary;
+}
+
+function boardTable(subject, bySection) {
+  const table = node('table', '', 'ruta-board-table');
+  const header = node('tr');
+  for (const label of ['Sección','Hechos','Aciertos','Para repasar','Por revisar']) {
+    const cell = node('th', label);
+    cell.scope = 'col';
+    header.append(cell);
+  }
+  const head = node('thead');
+  head.append(header);
+  const body = node('tbody');
+  for (const [index, section] of sections[subject].entries()) {
+    const row = node('tr');
+    const label = node('th', localized(section.title));
+    label.scope = 'row';
+    row.append(label, ...printableResults(bySection[index]).map(value => node('td', String(value))));
+    body.append(row);
+  }
+  const foot = node('tfoot');
+  const totals = node('tr');
+  const label = node('th', 'Total');
+  label.scope = 'row';
+  totals.append(label, ...printableResults(combineResults(bySection)).map(value => node('td', String(value))));
+  foot.append(totals);
+  table.append(head, body, foot);
+  return table;
+}
+
+function boardMode(subject, attemptMode) {
+  const key = `${attemptMode}:${subject}`;
+  const record = sessions[key];
+  const history = attemptHistory[key];
+  const active = record?.done ? summarizeAttempt(list(subject, record.seed), record, attemptMode === 'exam', subject) : null;
+  const latest = active || history?.latest;
+  const attempts = (history?.count || 0) + (active ? 1 : 0);
+  const totals = combineResults([history?.totals || emptyResults(), active?.totals || emptyResults()]);
+  const panel = node('section', '', 'ruta-board-mode');
+  const heading = node('h3', attemptMode === 'exam' ? 'Practice Quiz' : 'Study Time');
+  heading.lang = 'en';
+  panel.append(heading);
+  if (!latest) {
+    panel.append(node('p', 'Todavía no hay intentos completados.', 'ruta-context'));
+    return {panel, attempts, totals};
+  }
+  const details = node('div', '', 'ruta-board-details');
+  const date = latest.completedAt ? new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(latest.completedAt) : '';
+  details.append(node('strong', date ? `Último intento · ${date}` : 'Último intento'), boardTable(subject, latest.bySection));
+  if (active) details.append(button('Ver respuestas del último intento', () => start(subject, attemptMode)));
+  panel.append(details);
+  if (attempts > 1) panel.append(accumulatedResults('Resumen acumulado', attempts, totals));
+  return {panel, attempts, totals};
+}
+
+function showBoard() {
+  home.hidden = true;
+  resultsBoard.hidden = false;
+  const container = find('results-subjects');
+  container.replaceChildren();
+  for (const [subject, label] of Object.entries(displayNames)) {
+    const study = boardMode(subject, 'study');
+    const exam = boardMode(subject, 'exam');
+    const total = study.attempts + exam.attempts;
+    const card = node('details', '', 'ruta-board-subject');
+    card.dataset.tone = subject;
+    card.open = total > 0 && !container.querySelector('details[open]');
+    const summary = node('summary');
+    const name = node('span', label);
+    name.lang = 'en';
+    summary.append(name, node('small', `${total} ${total === 1 ? 'intento completado' : 'intentos completados'}`));
+    const modes = node('div', '', 'ruta-board-modes');
+    if (study.attempts && exam.attempts) modes.append(accumulatedResults('Resumen de la materia', total, combineResults([study.totals, exam.totals])));
+    modes.append(study.panel, exam.panel);
+    card.append(summary, modes);
+    container.append(card);
+  }
+  root.querySelector('#ruta-board-title').focus();
 }
 
 function restore(snapshot) {
@@ -955,6 +1095,10 @@ function restore(snapshot) {
     if (!['study','exam'].includes(savedMode) || !Object.hasOwn(sections, subject)) continue;
     if (!Number.isInteger(value.index) || value.index < 0 || value.index >= list(subject).length || !Array.isArray(value.answers)) continue;
     sessions[key] = value;
+  }
+  for (const [key, entry] of Object.entries(privateContent.attemptHistory || {})) {
+    const [savedMode, subject] = key.split(':');
+    if (['study','exam'].includes(savedMode) && Object.hasOwn(sections, subject) && entry?.count > 0 && entry.totals && Array.isArray(entry.latest?.bySection)) attemptHistory[key] = entry;
   }
   if (['study','exam'].includes(privateContent.mode)) mode = privateContent.mode;
   localize();
@@ -970,8 +1114,8 @@ for (const control of resetControls) control.addEventListener('click', () => {
   const all = resetTarget === 'all';
   find('reset-title').textContent = all ? '¿Reiniciar todas las materias?' : `¿Reiniciar ${displayNames[resetTarget]}?`;
   find('reset-copy').textContent = all
-    ? 'Se borrarán los avances, dibujos y revisiones de todas las materias en Study Time y Practice Quiz.'
-    : `Se borrarán los avances, dibujos y revisiones de ${displayNames[resetTarget]} en Study Time y Practice Quiz.`;
+    ? 'Se borrarán los avances, resultados, dibujos y revisiones de todas las materias en Study Time y Practice Quiz.'
+    : `Se borrarán los avances, resultados, dibujos y revisiones de ${displayNames[resetTarget]} en Study Time y Practice Quiz.`;
   resetDialog.showModal();
 });
 find('reset-cancel').addEventListener('click', () => resetDialog.close());
@@ -979,7 +1123,10 @@ find('reset-confirm').addEventListener('click', () => {
   if (!resetTarget) return;
   const target = resetTarget;
   resetTarget = null;
-  for (const key of resetKeys(target)) delete sessions[key];
+  for (const key of resetKeys(target)) {
+    delete sessions[key];
+    delete attemptHistory[key];
+  }
   resetDialog.close();
   showHome();
   find('reset-status').textContent = target === 'all' ? 'Se reiniciaron todas las materias.' : `Se reinició ${displayNames[target]}.`;
@@ -988,6 +1135,12 @@ find('reset-confirm').addEventListener('click', () => {
 });
 
 for (const control of subjectButtons) control.addEventListener('click', () => start(control.dataset.start));
+const openResults = find('open-results');
+openResults.addEventListener('click', showBoard);
+find('results-back').addEventListener('click', () => {
+  showHome();
+  openResults.focus();
+});
 for (const control of modeButtons) control.addEventListener('click', () => {
   mode = control.dataset.mode;
   showHome();
@@ -995,7 +1148,10 @@ for (const control of modeButtons) control.addEventListener('click', () => {
 });
 function advanceQuestion() {
   if (state.record.index + 1 < state.rows.length) state.record.index += 1;
-  else state.record.done = true;
+  else {
+    state.record.done = true;
+    state.record.completedAt = Date.now();
+  }
   persist();
   render();
   focusQuestion();
