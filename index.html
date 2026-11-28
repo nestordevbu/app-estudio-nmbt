@@ -473,8 +473,38 @@ function showHome() {
   }
 }
 
-function list(subject) {
-  return sections[subject].flatMap((section, sectionIndex) => section.items.map((item, itemIndex) => ({section, sectionIndex, sectionSize:section.items.length, item, itemIndex})));
+function shuffle(items, random) {
+  const ordered = [...items];
+  for (let index = ordered.length - 1; index > 0; index--) {
+    const swap = Math.floor(random() * (index + 1));
+    [ordered[index], ordered[swap]] = [ordered[swap], ordered[index]];
+  }
+  return ordered;
+}
+
+function list(subject, seed) {
+  let randomState = seed;
+  const random = () => {
+    randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0;
+    return randomState / 2 ** 32;
+  };
+  return sections[subject].flatMap((section, sectionIndex) => {
+    const items = seed === undefined ? section.items : shuffle(section.items, random);
+    const wordBanks = new Map();
+    return items.map((item, itemIndex) => {
+      let presentation = item;
+      if (seed !== undefined && item.options) {
+        const key = JSON.stringify(item.options);
+        if (!wordBanks.has(key)) wordBanks.set(key, shuffle(item.options, random));
+        let options = wordBanks.get(key);
+        if (item.order && options.length > 1 && options.join(' ') === item.answer) {
+          options = [options[1], options[0], ...options.slice(2)];
+        }
+        presentation = {...item, options};
+      }
+      return {section, sectionIndex, sectionSize:items.length, item:presentation, itemIndex};
+    });
+  });
 }
 
 function localize() {
@@ -486,9 +516,11 @@ function localize() {
 
 function start(subject) {
   const key = `${mode}:${subject}`;
-  state = {subject, mode, key, rows:list(subject), sectionIndex:null, record:sessions[key] || {index:0, answers:[], done:false}};
-  state.record.grades ||= [];
-  sessions[key] = state.record;
+  const record = sessions[key] || {index:0, answers:[], done:false, seed:Math.floor(Math.random() * 2 ** 32)};
+  record.grades ||= [];
+  state = {subject, mode, key, rows:list(subject, record.seed), sectionIndex:null, record};
+  sessions[key] = record;
+  persist();
   mission.dataset.tone = subject;
   home.hidden = true;
   mission.hidden = false;
@@ -821,7 +853,6 @@ function showResult() {
   review.append(summary, parent);
   review.append(button(t('startOver'), () => {
     delete sessions[state.key];
-    persist();
     start(subject);
   }));
 }
