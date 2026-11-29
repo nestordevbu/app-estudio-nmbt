@@ -812,6 +812,7 @@ function renderChoices(item, saved) {
       }
       selectedAnswer = option;
       next.hidden = false;
+      if (!item.pair) speak(option);
     });
     control.dataset.choice = '';
     control.setAttribute('aria-pressed',String(option === saved));
@@ -849,6 +850,7 @@ function renderOrder(item, saved) {
       chosen.push(option);
       word.disabled = true;
       assembled.textContent = chosen.join(' ');
+      speak(option);
       if (chosen.length < item.options.length) return;
       selectedAnswer = assembled.textContent;
       next.hidden = false;
