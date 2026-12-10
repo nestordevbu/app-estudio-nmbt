@@ -175,12 +175,16 @@
   #ruta-estudio .ruta-review ol { margin:8px 0; padding-inline-start:26px; }
   #ruta-estudio .ruta-review-item { margin-block:10px; padding:10px 12px; border:1px solid var(--edge); border-inline-start:4px solid var(--edge); border-radius:12px; background:var(--surface); }
   #ruta-estudio .ruta-review-item[data-review-mark=correct] { border-inline-start-color:var(--green); }
+  #ruta-estudio .ruta-review-item[data-review-mark=pending] { border-inline-start-color:var(--yellow); }
   #ruta-estudio .ruta-review-item[data-review-mark=practice] { border-color:var(--red); border-inline-start-width:7px; background:var(--red-soft); }
-  #ruta-estudio .ruta-review-mark, #ruta-estudio .ruta-review-count { display:inline-block; border-radius:8px; padding:3px 8px; font-size:.85rem; font-weight:800; }
+  #ruta-estudio .ruta-review-key { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-block:8px 12px; }
+  #ruta-estudio :is(.ruta-review-mark,.ruta-review-count) { display:inline-flex; align-items:center; gap:6px; border-radius:8px; padding:3px 8px; font-size:.9rem; font-weight:800; }
+  #ruta-estudio :is(.ruta-review-mark,.ruta-review-count)::before { content:""; flex:none; width:.75em; height:.75em; border-radius:50%; background:currentColor; }
   #ruta-estudio .ruta-review-count { margin-inline-start:6px; }
-  #ruta-estudio [data-review-mark=correct] :is(.ruta-review-mark,.ruta-review-student), #ruta-estudio .ruta-review-expected { background:var(--mint); color:var(--green); }
-  #ruta-estudio [data-review-mark=practice] :is(.ruta-review-mark,.ruta-review-student), #ruta-estudio .ruta-review-count { background:var(--red-soft); color:var(--red); }
-  #ruta-estudio [data-review-mark=practice] :is(.ruta-review-mark,.ruta-review-student) { background:var(--surface); }
+  #ruta-estudio .ruta-review-mark[data-mark=correct], #ruta-estudio [data-review-mark=correct] .ruta-review-student, #ruta-estudio .ruta-review-expected { background:var(--mint); color:var(--green); }
+  #ruta-estudio .ruta-review-mark[data-mark=pending] { background:var(--yellow-soft); color:var(--yellow); }
+  #ruta-estudio .ruta-review-mark[data-mark=practice], #ruta-estudio .ruta-review-count { background:var(--red-soft); color:var(--red); }
+  #ruta-estudio [data-review-mark=practice] :is(.ruta-review-mark,.ruta-review-student) { background:var(--surface); color:var(--red); }
   #ruta-estudio .ruta-review-student, #ruta-estudio .ruta-review-expected { margin-block:6px; padding:6px 8px; border-radius:8px; overflow-wrap:anywhere; }
   #ruta-estudio .ruta-review .ruta-picture img { max-height:75px; }
   #ruta-estudio .ruta-picture[data-expanded], #ruta-estudio .ruta-picture-choice:has([data-expanded]) { width:min(100%,360px); }
@@ -568,6 +572,7 @@ const copy = {
   reviewQuiz:['Mark each answer after checking it. The summary updates as you review.','Marca cada respuesta después de revisarla. El resumen se actualiza con tus valoraciones.'],
   judgment:['Review status','Valoración'], correctMark:['Correct','Correcto'], pendingMark:['To review','Por revisar'], practiceMark:['Needs practice','Para repasar'],
   incorrectMark:['Incorrect','Incorrecto'], oneToPractice:['1 to practice','1 para repasar'], manyToPractice:['to practice','para repasar'],
+  reviewKey:['Color key','Semáforo de respuestas'],
   student:['Student’s answer','Respuesta del alumno'], expected:['Reference answer','Respuesta de referencia'],
   drawing:['Drawing area','Área de dibujo'], handwriting:['Handwritten answer','Tu respuesta a mano'],
   clear:['Clear','Borrar'], progress:['Activity progress','Avance de la actividad'], startOver:['Start over','Empezar de nuevo'],
@@ -1210,6 +1215,14 @@ function showResult() {
   const parent = node('details');
   parent.open = exam;
   parent.append(node('summary', exam ? 'Revisa tus respuestas' : t('openReview')), node('p', exam ? 'Abre cada sección para ver las preguntas y tus respuestas.' : t('reviewIntro')));
+  const colorKey = node('div', '', 'ruta-review-key');
+  colorKey.append(node('strong', t('reviewKey')));
+  for (const mark of ['correct', 'practice', 'pending']) {
+    const indicator = node('span', '', 'ruta-review-mark');
+    setReviewMark(indicator, mark);
+    colorKey.append(indicator);
+  }
+  parent.append(colorKey);
   if (rows.some(({item}, index) => (exam || item.drawing) && !isChoiceAnswer(item, record.answers[index]))) parent.append(node('p', t('reviewQuiz')));
   let exercises;
   let sectionFlag;
@@ -1237,10 +1250,9 @@ function showResult() {
     const autoMarked = exam && isChoiceAnswer(item, answer);
     const manual = !autoMarked && (exam || item.drawing);
     result.dataset.reviewMark = manual ? record.grades?.[index] || 'pending' : answer === item.answer ? 'correct' : 'practice';
-    if (!manual) {
-      const correct = result.dataset.reviewMark === 'correct';
-      result.append(node('span', correct ? `✓ ${t('correctMark')}` : `! ${t('incorrectMark')}`, 'ruta-review-mark'));
-    }
+    const indicator = node('span', '', 'ruta-review-mark');
+    setReviewMark(indicator, result.dataset.reviewMark, manual);
+    result.append(indicator);
     if (item.text) result.append(promptText(item.text, lang));
     if (exam && item.order) result.append(promptText(item.options.join(' / ')));
     if (item.image) result.append(picture(item.image, item.alt, item.marker));
@@ -1260,14 +1272,21 @@ function showResult() {
       const badge = sectionFlag;
       result.append(reviewControl(index, record, mark => {
         result.dataset.reviewMark = mark || 'pending';
+        setReviewMark(indicator, result.dataset.reviewMark, true);
         updateReviewCount(list, badge);
         refreshSummary();
       }));
     }
     exercises.append(result);
   }
+  let firstSectionToPractice;
   for (const badge of parent.querySelectorAll('.ruta-review-count')) {
     updateReviewCount(badge.closest('details').querySelector('ol'), badge);
+    if (!badge.hidden && !firstSectionToPractice) firstSectionToPractice = badge.closest('details');
+  }
+  if (exam && firstSectionToPractice) {
+    parent.querySelector('details[open]').open = false;
+    firstSectionToPractice.open = true;
   }
   review.append(summary, parent);
   review.append(button(t('startOver'), () => {
@@ -1281,6 +1300,12 @@ function showResult() {
     delete sessions[key];
     start(subject, completedMode);
   }));
+}
+
+function setReviewMark(indicator, mark, manual = false) {
+  indicator.dataset.mark = mark;
+  const label = mark === 'correct' ? 'correctMark' : mark === 'pending' ? 'pendingMark' : manual ? 'practiceMark' : 'incorrectMark';
+  indicator.textContent = t(label);
 }
 
 function updateReviewCount(exercises, badge) {
