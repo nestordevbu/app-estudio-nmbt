@@ -178,6 +178,7 @@
   #ruta-estudio .ruta-review-item[data-review-mark=pending] { border-inline-start-color:var(--yellow); }
   #ruta-estudio .ruta-review-item[data-review-mark=practice] { border-color:var(--red); border-inline-start-width:7px; background:var(--red-soft); }
   #ruta-estudio .ruta-review-key { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-block:8px 12px; }
+  #ruta-estudio .ruta-review-filter { margin-block:0 12px; }
   #ruta-estudio :is(.ruta-review-mark,.ruta-review-count) { display:inline-flex; align-items:center; gap:6px; border-radius:8px; padding:3px 8px; font-size:.9rem; font-weight:800; }
   #ruta-estudio :is(.ruta-review-mark,.ruta-review-count)::before { content:""; flex:none; width:.75em; height:.75em; border-radius:50%; background:currentColor; }
   #ruta-estudio .ruta-review-count { margin-inline-start:6px; }
@@ -573,6 +574,9 @@ const copy = {
   judgment:['Review status','Valoración'], correctMark:['Correct','Correcto'], pendingMark:['To review','Por revisar'], practiceMark:['Needs practice','Para repasar'],
   incorrectMark:['Incorrect','Incorrecto'], oneToPractice:['1 to practice','1 para repasar'], manyToPractice:['to practice','para repasar'],
   reviewKey:['Color key','Semáforo de respuestas'],
+  reviewOnlyIncorrect:['Only incorrect answers','Solo incorrectas'],
+  reviewShowAll:['Show all answers','Ver todas las respuestas'],
+  reviewNoIncorrect:['There are no answers to practice.','No hay respuestas para repasar.'],
   student:['Student’s answer','Respuesta del alumno'], expected:['Reference answer','Respuesta de referencia'],
   drawing:['Drawing area','Área de dibujo'], handwriting:['Handwritten answer','Tu respuesta a mano'],
   clear:['Clear','Borrar'], progress:['Activity progress','Avance de la actividad'], startOver:['Start over','Empezar de nuevo'],
@@ -1223,6 +1227,37 @@ function showResult() {
     colorKey.append(indicator);
   }
   parent.append(colorKey);
+  let onlyIncorrect = false;
+  const expandedSections = new Set();
+  const filter = button(t('reviewOnlyIncorrect'), () => {
+    onlyIncorrect = !onlyIncorrect;
+    if (onlyIncorrect) {
+      expandedSections.clear();
+      for (const section of parent.querySelectorAll(':scope > details[open]')) expandedSections.add(section);
+    }
+    filter.textContent = t(onlyIncorrect ? 'reviewShowAll' : 'reviewOnlyIncorrect');
+    applyReviewFilter();
+  }, 'ruta-secondary ruta-review-filter');
+  const filterStatus = node('p');
+  filterStatus.setAttribute('role','status');
+  filterStatus.hidden = true;
+  parent.append(filter, filterStatus);
+
+  function applyReviewFilter() {
+    let hasIncorrect = false;
+    for (const section of parent.querySelectorAll(':scope > details')) {
+      const hasIncorrectInSection = Boolean(section.querySelector('[data-review-mark=practice]'));
+      hasIncorrect ||= hasIncorrectInSection;
+      section.hidden = onlyIncorrect && !hasIncorrectInSection;
+      section.open = onlyIncorrect ? hasIncorrectInSection : expandedSections.has(section);
+      for (const result of section.querySelectorAll('.ruta-review-item')) {
+        result.hidden = onlyIncorrect && result.dataset.reviewMark !== 'practice';
+      }
+    }
+    filterStatus.hidden = !onlyIncorrect || hasIncorrect;
+    filterStatus.textContent = filterStatus.hidden ? '' : t('reviewNoIncorrect');
+  }
+
   if (rows.some(({item}, index) => (exam || item.drawing) && !isChoiceAnswer(item, record.answers[index]))) parent.append(node('p', t('reviewQuiz')));
   let exercises;
   let sectionFlag;
@@ -1246,6 +1281,7 @@ function showResult() {
       parent.append(details);
     }
     const result = node('li', '', 'ruta-review-item');
+    result.value = itemIndex + 1;
     const answer = record.answers[index];
     const autoMarked = exam && isChoiceAnswer(item, answer);
     const manual = !autoMarked && (exam || item.drawing);
@@ -1274,6 +1310,10 @@ function showResult() {
         result.dataset.reviewMark = mark || 'pending';
         setReviewMark(indicator, result.dataset.reviewMark, true);
         updateReviewCount(list, badge);
+        if (onlyIncorrect) {
+          if (mark !== 'practice' && result.contains(document.activeElement)) filter.focus();
+          applyReviewFilter();
+        }
         refreshSummary();
       }));
     }
