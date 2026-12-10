@@ -173,7 +173,15 @@
   #ruta-estudio .ruta-review details { border-top:1px solid var(--edge); padding-top:8px; }
   #ruta-estudio .ruta-review summary { cursor:pointer; font-weight:700; }
   #ruta-estudio .ruta-review ol { margin:8px 0; padding-inline-start:26px; }
-  #ruta-estudio .ruta-review li { margin-block:8px; }
+  #ruta-estudio .ruta-review-item { margin-block:10px; padding:10px 12px; border:1px solid var(--edge); border-inline-start:4px solid var(--edge); border-radius:12px; background:var(--surface); }
+  #ruta-estudio .ruta-review-item[data-review-mark=correct] { border-inline-start-color:var(--green); }
+  #ruta-estudio .ruta-review-item[data-review-mark=practice] { border-color:var(--red); border-inline-start-width:7px; background:var(--red-soft); }
+  #ruta-estudio .ruta-review-mark, #ruta-estudio .ruta-review-count { display:inline-block; border-radius:8px; padding:3px 8px; font-size:.85rem; font-weight:800; }
+  #ruta-estudio .ruta-review-count { margin-inline-start:6px; }
+  #ruta-estudio [data-review-mark=correct] :is(.ruta-review-mark,.ruta-review-student), #ruta-estudio .ruta-review-expected { background:var(--mint); color:var(--green); }
+  #ruta-estudio [data-review-mark=practice] :is(.ruta-review-mark,.ruta-review-student), #ruta-estudio .ruta-review-count { background:var(--red-soft); color:var(--red); }
+  #ruta-estudio [data-review-mark=practice] :is(.ruta-review-mark,.ruta-review-student) { background:var(--surface); }
+  #ruta-estudio .ruta-review-student, #ruta-estudio .ruta-review-expected { margin-block:6px; padding:6px 8px; border-radius:8px; overflow-wrap:anywhere; }
   #ruta-estudio .ruta-review .ruta-picture img { max-height:75px; }
   #ruta-estudio .ruta-picture[data-expanded], #ruta-estudio .ruta-picture-choice:has([data-expanded]) { width:min(100%,360px); }
   #ruta-estudio .ruta-picture[data-expanded] .ruta-zoom { width:100%; }
@@ -559,6 +567,7 @@ const copy = {
   openReview:['Parent review','Revisión para el padre'], reviewIntro:['Open a section to review the answers and drawings.','Abre una sección para revisar las respuestas y los dibujos.'],
   reviewQuiz:['Mark each answer after checking it. The summary updates as you review.','Marca cada respuesta después de revisarla. El resumen se actualiza con tus valoraciones.'],
   judgment:['Review status','Valoración'], correctMark:['Correct','Correcto'], pendingMark:['To review','Por revisar'], practiceMark:['Needs practice','Para repasar'],
+  incorrectMark:['Incorrect','Incorrecto'], oneToPractice:['1 to practice','1 para repasar'], manyToPractice:['to practice','para repasar'],
   student:['Student’s answer','Respuesta del alumno'], expected:['Reference answer','Respuesta de referencia'],
   drawing:['Drawing area','Área de dibujo'], handwriting:['Handwritten answer','Tu respuesta a mano'],
   clear:['Clear','Borrar'], progress:['Activity progress','Avance de la actividad'], startOver:['Start over','Empezar de nuevo'],
@@ -1203,12 +1212,17 @@ function showResult() {
   parent.append(node('summary', exam ? 'Revisa tus respuestas' : t('openReview')), node('p', exam ? 'Abre cada sección para ver las preguntas y tus respuestas.' : t('reviewIntro')));
   if (rows.some(({item}, index) => (exam || item.drawing) && !isChoiceAnswer(item, record.answers[index]))) parent.append(node('p', t('reviewQuiz')));
   let exercises;
+  let sectionFlag;
   for (const [index, {section, item, itemIndex}] of rows.entries()) {
     if (itemIndex === 0) {
       const details = node('details');
       details.open = exam && parent.querySelector('details') === null;
       exercises = node('ol');
-      details.append(node('summary', localized(section.title)));
+      const heading = node('summary', localized(section.title));
+      sectionFlag = node('span', '', 'ruta-review-count');
+      sectionFlag.hidden = true;
+      heading.append(' ', sectionFlag);
+      details.append(heading);
       if (exam && section.story) {
         if (section.illustration) details.append(picture(...section.illustration));
         const story = node('p', section.story, 'ruta-context ruta-source-text');
@@ -1218,7 +1232,15 @@ function showResult() {
       details.append(exercises);
       parent.append(details);
     }
-    const result = node('li');
+    const result = node('li', '', 'ruta-review-item');
+    const answer = record.answers[index];
+    const autoMarked = exam && isChoiceAnswer(item, answer);
+    const manual = !autoMarked && (exam || item.drawing);
+    result.dataset.reviewMark = manual ? record.grades?.[index] || 'pending' : answer === item.answer ? 'correct' : 'practice';
+    if (!manual) {
+      const correct = result.dataset.reviewMark === 'correct';
+      result.append(node('span', correct ? `✓ ${t('correctMark')}` : `! ${t('incorrectMark')}`, 'ruta-review-mark'));
+    }
     if (item.text) result.append(promptText(item.text, lang));
     if (exam && item.order) result.append(promptText(item.options.join(' / ')));
     if (item.image) result.append(picture(item.image, item.alt, item.marker));
@@ -1227,17 +1249,25 @@ function showResult() {
       for (const [image, , alt] of item.pair) frames.append(picture(image, alt));
       result.append(frames);
     }
-    const answer = record.answers[index];
-    const autoMarked = exam && isChoiceAnswer(item, answer);
     if ((item.drawing && !autoMarked) || typeof answer?.ink === 'string') {
       const {canvas} = makePad(responseStrokes(answer, item.drawing), !item.drawing);
       if (answer?.aspect > 0) canvas.style.aspectRatio = String(answer.aspect);
       result.append(node('strong', t('student')), canvas);
-    } else result.append(node('p', `${t('student')} — ${answer}`));
-    if (item.answer) result.append(node('p', `${t('expected')} — ${item.answer}`));
-    if (!autoMarked && (exam || item.drawing)) result.append(reviewControl(index, record, refreshSummary));
-    else result.append(node('p', t(answer === item.answer ? 'correctMark' : 'practiceMark')));
+    } else result.append(node('p', `${t('student')} — ${answer}`, 'ruta-review-student'));
+    if (item.answer) result.append(node('p', `${t('expected')} — ${item.answer}`, 'ruta-review-expected'));
+    if (manual) {
+      const list = exercises;
+      const badge = sectionFlag;
+      result.append(reviewControl(index, record, mark => {
+        result.dataset.reviewMark = mark || 'pending';
+        updateReviewCount(list, badge);
+        refreshSummary();
+      }));
+    }
     exercises.append(result);
+  }
+  for (const badge of parent.querySelectorAll('.ruta-review-count')) {
+    updateReviewCount(badge.closest('details').querySelector('ol'), badge);
   }
   review.append(summary, parent);
   review.append(button(t('startOver'), () => {
@@ -1253,7 +1283,13 @@ function showResult() {
   }));
 }
 
-function reviewControl(index, record, refreshSummary) {
+function updateReviewCount(exercises, badge) {
+  const count = exercises.querySelectorAll('[data-review-mark=practice]').length;
+  badge.textContent = count === 1 ? t('oneToPractice') : `${count} ${t('manyToPractice')}`;
+  badge.hidden = !count;
+}
+
+function reviewControl(index, record, onGrade) {
   const field = node('div', '', 'ruta-judgment');
   const label = node('label', t('judgment'));
   const select = node('select');
@@ -1267,7 +1303,7 @@ function reviewControl(index, record, refreshSummary) {
   select.value = record.grades[index] || '';
   select.addEventListener('change', () => {
     record.grades[index] = select.value;
-    refreshSummary();
+    onGrade(select.value);
     persist();
   });
   field.append(label, select);
