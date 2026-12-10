@@ -550,6 +550,7 @@ const copy = {
   listenDirections:['Listen in English','Escuchar en inglés'], listenSpanish:['Spanish','Español'],
   noAudio:['Audio is unavailable in this browser.','El audio no está disponible en este navegador.'],
   tapAudio:['Tap Listen in English to hear the directions.','Toca «Escuchar en inglés» para oír la consigna.'],
+  tapSpanishDirections:['Tap Listen to directions to hear them.','Toca «Escuchar instrucciones» para oír la consigna.'],
   next:['Next →','Siguiente →'], nextSection:['Next section →','Siguiente sección →'],
   finish:['Finish →','Terminar →'], bank:['Word bank','Banco de palabras'],
   finished:['Study Time complete','Terminaste Study Time'], examFinished:['Practice Quiz complete','Terminaste el Practice Quiz'],
@@ -655,7 +656,8 @@ function speak(text, locale = 'en-US', automatic = false, onComplete) {
       if (audio !== playback) return;
       audio = null;
       if (!notice || ['interrupted','canceled'].includes(event.error)) return;
-      notice.textContent = t(automatic && event.error === 'not-allowed' ? 'tapAudio' : 'noAudio');
+      const tapHint = locale.startsWith('es') ? 'tapSpanishDirections' : 'tapAudio';
+      notice.textContent = t(automatic && event.error === 'not-allowed' ? tapHint : 'noAudio');
     };
     playback.utterance = utterance;
     voices.speak(utterance);
@@ -949,8 +951,8 @@ function render() {
     if (section.illustration) question.append(picture(...section.illustration));
     const story = node('p', section.story, 'ruta-context ruta-source-text');
     story.lang = locale;
-    const storyAudio = spanishQuiz ? button('▶ Escuchar la lectura', () => speak(section.story, locale)) : promptAudio(section.story, section.storySpanish, `story:${sectionIndex}`, 'el cuento');
-    question.append(story, storyAudio);
+    question.append(story);
+    if (!spanishQuiz) question.append(promptAudio(section.story, section.storySpanish, `story:${sectionIndex}`, 'el cuento'));
   }
   if (item.gallery) {
     const gallery = node('div', '', 'ruta-gallery');
@@ -964,9 +966,11 @@ function render() {
   }
   if (item.image) question.append(picture(item.image, item.alt, item.marker));
   if (item.text) {
-    const label = section.audioLabel || (item.text.includes('___') || item.hideExamBank ? 'la oración' : 'el texto');
-    const itemAudio = spanishQuiz ? button('▶ Escuchar la pregunta', () => speak(item.text, locale)) : promptAudio(item.text, item.spanish, `prompt:${record.index}`, label);
-    question.append(promptText(item.text, locale), itemAudio);
+    question.append(promptText(item.text, locale));
+    if (!spanishQuiz) {
+      const label = section.audioLabel || (item.text.includes('___') || item.hideExamBank ? 'la oración' : 'el texto');
+      question.append(promptAudio(item.text, item.spanish, `prompt:${record.index}`, label));
+    }
   }
   if (spanishQuiz && item.choices && !saved?.ink) renderChoices(item, saved, locale);
   else if (item.drawing) renderInkPad(saved, true);
@@ -987,7 +991,7 @@ function renderChoices(item, saved, locale = 'en-US') {
       }
       selectedAnswer = option;
       next.hidden = false;
-      if (!item.pair) speak(option, locale);
+      if (locale === 'en-US' && !item.pair) speak(option, locale);
     });
     control.dataset.choice = '';
     control.setAttribute('aria-pressed',String(option === saved));
@@ -1513,11 +1517,6 @@ next.addEventListener('click', () => {
   }
   if (!selectedAnswer) return;
   const item = rows[record.index].item;
-  if (state.mode === 'exam' && item.choices) {
-    record.answers[record.index] = selectedAnswer;
-    advanceQuestion();
-    return;
-  }
   const correct = selectedAnswer === item.answer;
   const kind = correct ? 'correct' : 'retry';
   record.answers[record.index] = selectedAnswer;
