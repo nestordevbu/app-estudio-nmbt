@@ -271,126 +271,126 @@ Object.assign(images, {"guide-p4-butterfly":"data:image/webp;base64,UklGRtIHAABX
 
 const spanishSections = {
   spanish: [
-    quizSection('Singular y plural', 'Escribe «singular» si ves uno o «plural» si ves varios.', [
-      guidePicture('p4-butterfly','singular','Una mariposa'), guidePicture('p4-flowers','plural','Varias flores'),
-      guidePicture('p4-bike','singular','Un triciclo'), guidePicture('p4-colors','plural','Varios lápices de colores')
+    quizSection('Singular y plural', 'Elige «singular» si ves uno o «plural» si ves varios.', [
+      guidePicture('p4-butterfly','singular','Una mariposa',null,['plural']), guidePicture('p4-flowers','plural','Varias flores',null,['singular']),
+      guidePicture('p4-bike','singular','Un triciclo',null,['plural']), guidePicture('p4-colors','plural','Varios lápices de colores',null,['singular'])
     ]),
-    quizSection('Del singular al plural', 'Escribe el plural de cada palabra.', [['silla','sillas'],['manzana','manzanas'],['pez','peces']]),
-    quizSection('Masculino y femenino', 'Escribe M si la palabra es masculina o F si es femenina.', [
-      guidePicture('p5-girl','F · la niña','Una niña','niña'), guidePicture('p5-boy','M · el niño','Un niño','niño'),
-      guidePicture('p5-tree','M · el árbol','Un árbol','árbol'), guidePicture('p5-home','F · la casa','Una casa','casa')
+    quizSection('Del singular al plural', 'Elige el plural de cada palabra.', [['silla','sillas',['silla','sillaes']],['manzana','manzanas',['manzana','manzanaes']],['pez','peces',['pez','pezes']]]),
+    quizSection('Masculino y femenino', 'Elige M si la palabra es masculina o F si es femenina.', [
+      guidePicture('p5-girl','F · la niña','Una niña','niña',['M · el niña']), guidePicture('p5-boy','M · el niño','Un niño','niño',['F · la niño']),
+      guidePicture('p5-tree','M · el árbol','Un árbol','árbol',['F · la árbol']), guidePicture('p5-home','F · la casa','Una casa','casa',['M · el casa'])
     ]),
-    quizSection('División silábica', 'Escribe la palabra separando sus sílabas con guiones.', [['mesera','me-se-ra'],['sol','sol'],['rayo','ra-yo']]),
-    quizSection('Conteo de sílabas', 'Escribe cuántas sílabas tiene cada palabra.', [['payaso','3'],['paz','1'],['toro','2'],['tomatillo','4']]),
-    quizSection('Sílaba tónica', 'Escribe la sílaba que se pronuncia con más fuerza.', [['lom-briz','briz'],['ár-bol','ár'],['ja-rrón','rrón'],['do-mi-nó','nó']]),
-    quizSection('Sílabas trabadas con PR y PL', 'Escribe la sílaba que completa la palabra de la imagen.', [
-      guidePicture('p6-princess','pri','Una princesa','___ncesa'), guidePicture('p6-plant','pla','Una planta','___nta'),
-      guidePicture('p6-first','plu','Un plumero','___mero'), guidePicture('p6-press','pri','Un exprimidor','ex___midor')
+    quizSection('División silábica', 'Elige la separación correcta en sílabas.', [['mesera','me-se-ra',['mes-e-ra','me-ser-a']],['sol','sol',['so-l','s-ol']],['rayo','ra-yo',['ray-o','r-ayo']]]),
+    quizSection('Conteo de sílabas', 'Elige cuántas sílabas tiene cada palabra.', [['payaso','3',['1','2','4']],['paz','1',['2','3','4']],['toro','2',['1','3','4']],['tomatillo','4',['1','2','3']]]),
+    quizSection('Sílaba tónica', 'Elige la sílaba que se pronuncia con más fuerza.', [['lom-briz','briz',['lom']],['ár-bol','ár',['bol']],['ja-rrón','rrón',['ja']],['do-mi-nó','nó',['do','mi']]]),
+    quizSection('Sílabas trabadas con PR y PL', 'Elige la sílaba que completa la palabra de la imagen.', [
+      guidePicture('p6-princess','pri','Una princesa','___ncesa',['pre','pli']), guidePicture('p6-plant','pla','Una planta','___nta',['pra','ple']),
+      guidePicture('p6-first','plu','Un plumero','___mero',['pru','pla']), guidePicture('p6-press','pri','Un exprimidor','ex___midor',['pli','pre'])
     ]),
-    quizSection('Artículos determinados', 'Completa cada oración con el artículo que corresponde.', [['___ casa es muy grande.','La'],['___ manzanas son nutritivas.','Las'],['___ niño se cayó en su casa.','El'],['___ maestros hacen una fiesta.','Los']], {bank:['el','la','los','las']}),
-    quizSection('Partes de una carta', 'Lee la carta y escribe la parte que te pide cada pregunta.', [
-      ['¿Cuál es la fecha?','12 de diciembre'], ['¿A quién va dirigida la carta?','A Ana'], ['¿Qué invita a hacer el cuerpo de la carta?','Jugar en el parque el sábado.'],
-      ['¿Qué palabra se usa para despedirse?','Abrazos'], ['¿Quién escribió la carta?','Leo']
+    quizSection('Artículos determinados', 'Completa cada oración con el artículo que corresponde.', [['___ casa es muy grande.','La',['El','Las','Los']],['___ manzanas son nutritivas.','Las',['El','La','Los']],['___ niño se cayó en su casa.','El',['La','Las','Los']],['___ maestros hacen una fiesta.','Los',['El','La','Las']]], {bank:['el','la','los','las']}),
+    quizSection('Partes de una carta', 'Lee la carta y elige la respuesta a cada pregunta.', [
+      ['¿Cuál es la fecha?','12 de diciembre',['2 de diciembre','12 de noviembre']], ['¿A quién va dirigida la carta?','A Ana',['A Leo','A la maestra']], ['¿Qué invita a hacer el cuerpo de la carta?','Jugar en el parque el sábado.',['Ir al cine el domingo.','Llevar un libro a la escuela.']],
+      ['¿Qué palabra se usa para despedirse?','Abrazos',['Querida','Sábado']], ['¿Quién escribió la carta?','Leo',['Ana','La maestra']]
     ], {story:'12 de diciembre\nQuerida Ana:\nTe invito a jugar en el parque el sábado. Llevaré mi pelota.\nAbrazos,\nLeo'}),
-    quizSection('Trabalenguas', 'Lee las opciones y escribe la letra del trabalenguas.', [
+    quizSection('Trabalenguas', 'Lee y elige la respuesta correcta sobre los trabalenguas.', [
       quizChoice('¿Cuál es el trabalenguas?', ['A. El sol salió temprano.','B. Paco pica poca papa.'], 'B · Paco pica poca papa.'),
       quizChoice('¿Qué hace difícil decir un trabalenguas rápido?', ['A. Los sonidos parecidos que se repiten.','B. Que siempre tiene un dibujo.'], 'A · Los sonidos parecidos que se repiten.')
     ]),
-    quizSection('Letreros y señales', 'Observa cada imagen y escribe «letrero» o «señal».', [
-      guidePicture('p9-holiday','letrero','Letrero con texto navideño'), guidePicture('p9-phone','señal','Símbolo de teléfono tachado'),
-      guidePicture('p9-welcome','letrero','Letrero de bienvenida'), guidePicture('p9-bike','señal','Símbolo de bicicleta tachada')
+    quizSection('Letreros y señales', 'Observa cada imagen y elige «letrero» o «señal».', [
+      guidePicture('p9-holiday','letrero','Letrero con texto navideño',null,['señal']), guidePicture('p9-phone','señal','Símbolo de teléfono tachado',null,['letrero']),
+      guidePicture('p9-welcome','letrero','Letrero de bienvenida',null,['señal']), guidePicture('p9-bike','señal','Símbolo de bicicleta tachada',null,['letrero'])
     ]),
-    quizSection('Receta e instructivo', 'Lee la receta y responde a mano.', [
-      ['¿Cuál es el título de la receta?','Brochetas de fruta'], ['Escribe los dos ingredientes.','Plátano y fresas.'],
-      ['¿Qué se hace primero?','Lavar las fresas.'], ['¿Para qué sirve una receta?','Para saber qué se necesita y qué pasos seguir para preparar un platillo.']
+    quizSection('Receta e instructivo', 'Lee la receta y elige la respuesta correcta.', [
+      ['¿Cuál es el título de la receta?','Brochetas de fruta',['Ensalada de manzana','Sándwich de fresa']], ['¿Cuáles son los dos ingredientes?','Plátano y fresas.',['Manzana y uvas.','Pan y fresas.']],
+      ['¿Qué se hace primero?','Lavar las fresas.',['Pelar el plátano.','Cortar la fruta.']], ['¿Para qué sirve una receta?','Para saber qué se necesita y qué pasos seguir para preparar un platillo.',['Para contar una historia.','Para avisar que un lugar está cerrado.']]
     ], {story:'Brochetas de fruta\nIngredientes: plátano y fresas.\nPreparación: 1. Lava las fresas. 2. Pela el plátano. 3. Con ayuda de un adulto, corta la fruta y coloca los trozos en un palito.'})
   ],
   math: [
-    quizSection('Serie del 1 al 60', 'Escribe en orden todos los números que faltan.', [
-      ['1, 2, ___, ___, 5, 6, ___, 8, ___, ___','3, 4, 7, 9, 10'], ['11, ___, ___, 14, 15, ___, 17, ___, 19, ___','12, 13, 16, 18, 20'],
-      ['21, ___, 23, ___, 25, ___, 27, ___, 29, ___','22, 24, 26, 28, 30'], ['___, 32, ___, 34, ___, 36, ___, 38, ___, 40','31, 33, 35, 37, 39'],
-      ['41, ___, 43, ___, 45, ___, 47, ___, 49, ___','42, 44, 46, 48, 50'], ['51, ___, ___, 54, ___, 56, ___, 58, ___, ___','52, 53, 55, 57, 59, 60']
+    quizSection('Serie del 1 al 60', 'Elige los números que faltan en el orden correcto.', [
+      ['1, 2, ___, ___, 5, 6, ___, 8, ___, ___','3, 4, 7, 9, 10',['3, 4, 7, 8, 9','4, 3, 7, 9, 10']], ['11, ___, ___, 14, 15, ___, 17, ___, 19, ___','12, 13, 16, 18, 20',['12, 13, 17, 18, 20','12, 13, 16, 19, 20']],
+      ['21, ___, 23, ___, 25, ___, 27, ___, 29, ___','22, 24, 26, 28, 30',['22, 24, 26, 29, 30','22, 25, 26, 28, 30']], ['___, 32, ___, 34, ___, 36, ___, 38, ___, 40','31, 33, 35, 37, 39',['31, 33, 35, 38, 39','30, 33, 35, 37, 39']],
+      ['41, ___, 43, ___, 45, ___, 47, ___, 49, ___','42, 44, 46, 48, 50',['42, 44, 46, 49, 50','42, 43, 46, 48, 50']], ['51, ___, ___, 54, ___, 56, ___, 58, ___, ___','52, 53, 55, 57, 59, 60',['52, 53, 55, 57, 58, 60','52, 54, 55, 57, 59, 60']]
     ]),
-    quizSection('Series de 2 en 2 y de 5 en 5', 'Escribe los números que faltan en cada serie.', [
-      ['De 2 en 2: 2, ___, 6, ___, 10','4, 8'], ['De 2 en 2: 12, ___, 16, ___, 20','14, 18'],
-      ['De 5 en 5: 5, 10, ___, 20, ___','15, 25'], ['De 5 en 5: 30, ___, ___, 45, 50','35, 40']
+    quizSection('Series de 2 en 2 y de 5 en 5', 'Elige los números que faltan en la serie.', [
+      ['De 2 en 2: 2, ___, 6, ___, 10','4, 8',['3, 7','4, 9']], ['De 2 en 2: 12, ___, 16, ___, 20','14, 18',['13, 17','14, 19']],
+      ['De 5 en 5: 5, 10, ___, 20, ___','15, 25',['12, 22','15, 30']], ['De 5 en 5: 30, ___, ___, 45, 50','35, 40',['32, 36','35, 42']]
     ]),
-    quizSection('Conteo y cantidades que faltan', 'Cuenta los puntos de los dos cuadros. Dibuja los que faltan para completar el total.', [
-      {...guidePicture('p14-dots12','4 puntos','Dos cuadros con seis y dos puntos y una meta de doce'),drawing:true},
-      {...guidePicture('p14-dots15','8 puntos','Dos cuadros con tres y cuatro puntos y una meta de quince'),drawing:true},
-      {...guidePicture('p14-dots11','2 puntos','Dos cuadros con tres y seis puntos y una meta de once'),drawing:true}
+    quizSection('Conteo y cantidades que faltan', 'Cuenta los puntos de los dos cuadros y elige cuántos faltan para llegar al total.', [
+      guidePicture('p14-dots12','4 puntos','Dos cuadros con seis y dos puntos y una meta de doce',null,['2 puntos','6 puntos']),
+      guidePicture('p14-dots15','8 puntos','Dos cuadros con tres y cuatro puntos y una meta de quince',null,['7 puntos','9 puntos']),
+      guidePicture('p14-dots11','2 puntos','Dos cuadros con tres y seis puntos y una meta de once',null,['3 puntos','4 puntos'])
     ]),
-    quizSection('Decenas', 'Cada barra representa una decena. Escribe la suma de las barras.', [
-      guidePicture('p14-tens30','30','Una barra más dos barras'), guidePicture('p14-tens40','40','Una barra más tres barras'),
-      guidePicture('p14-tens20','20','Una barra más una barra'), guidePicture('p14-tens50','50','Una barra más cuatro barras'),
-      ['Tengo 7 fichas. ¿Cuántas faltan para completar una decena?','3']
+    quizSection('Decenas', 'Cada barra representa una decena. Elige el resultado de cada ejercicio.', [
+      guidePicture('p14-tens30','30','Una barra más dos barras',null,['20','40']), guidePicture('p14-tens40','40','Una barra más tres barras',null,['30','50']),
+      guidePicture('p14-tens20','20','Una barra más una barra',null,['10','30']), guidePicture('p14-tens50','50','Una barra más cuatro barras',null,['40','60']),
+      ['Tengo 7 fichas. ¿Cuántas faltan para completar una decena?','3',['2','4','7']]
     ]),
-    quizSection('Problemas con recta numérica', 'Usa la recta numérica para sumar y escribe el resultado.', [
-      guidePicture('p15-line','9 flores','Recta numérica del cero al diez','Elena tiene 3 flores y encuentra 6 más. ¿Cuántas flores tiene en total?'),
-      guidePicture('p15-line','10 coches','Recta numérica del cero al diez','Luis tiene 5 coches de juguete y recibe 5 más. ¿Cuántos tiene ahora?')
+    quizSection('Problemas con recta numérica', 'Usa la recta numérica para sumar y elige el resultado.', [
+      guidePicture('p15-line','9 flores','Recta numérica del cero al diez','Elena tiene 3 flores y encuentra 6 más. ¿Cuántas flores tiene en total?',['6 flores','8 flores']),
+      guidePicture('p15-line','10 coches','Recta numérica del cero al diez','Luis tiene 5 coches de juguete y recibe 5 más. ¿Cuántos tiene ahora?',['5 coches','9 coches'])
     ]),
-    quizSection('Largo y corto', 'Escribe si el objeto que se indica es largo o corto al compararlo con el otro.', [
-      guidePicture('p15-crocs','corto','Dos cocodrilos de longitudes distintas','El cocodrilo de arriba.'), guidePicture('p15-trains','largo','Dos trenes de longitudes distintas','El tren de arriba.'),
-      guidePicture('p15-ropes','corto','Dos cuerdas de longitudes distintas','La cuerda de la derecha.'), guidePicture('p15-canes','largo','Dos bastones de longitudes distintas','El bastón inclinado de la derecha.')
+    quizSection('Largo y corto', 'Compara los objetos y elige si el que se indica es largo o corto.', [
+      guidePicture('p15-crocs','corto','Dos cocodrilos de longitudes distintas','El cocodrilo de arriba.',['largo']), guidePicture('p15-trains','largo','Dos trenes de longitudes distintas','El tren de arriba.',['corto']),
+      guidePicture('p15-ropes','corto','Dos cuerdas de longitudes distintas','La cuerda de la derecha.',['largo']), guidePicture('p15-canes','largo','Dos bastones de longitudes distintas','El bastón inclinado de la derecha.',['corto'])
     ]),
-    quizSection('Peso y balanza', 'Observa la balanza y escribe el nombre del objeto que responde a la pregunta.', [
-      guidePicture('p16-jars','La vasija de la izquierda.','Una vasija grande y otra pequeña en una balanza','¿Cuál pesa más?'),
-      guidePicture('p16-fruit','La fruta de la izquierda.','Dos frutas en una balanza','¿Cuál pesa más?'),
-      guidePicture('p16-carrot','La zanahoria.','Una zanahoria y una piña en una balanza','¿Cuál pesa menos?'),
-      guidePicture('p16-pets','El animal de la izquierda.','Dos animales en una balanza','¿Cuál pesa menos?'),
-      ['Si una balanza está nivelada, ¿cómo son los pesos de sus dos lados?','Iguales.']
+    quizSection('Peso y balanza', 'Observa la balanza y elige la respuesta correcta.', [
+      guidePicture('p16-jars','La vasija de la izquierda.','Una vasija grande y otra pequeña en una balanza','¿Cuál pesa más?',['La vasija de la derecha.','Pesan igual.']),
+      guidePicture('p16-fruit','La fruta de la izquierda.','Dos frutas en una balanza','¿Cuál pesa más?',['La fruta de la derecha.','Pesan igual.']),
+      guidePicture('p16-carrot','La zanahoria.','Una zanahoria y una piña en una balanza','¿Cuál pesa menos?',['La piña.','Pesan igual.']),
+      guidePicture('p16-pets','El animal de la izquierda.','Dos animales en una balanza','¿Cuál pesa menos?',['El animal de la derecha.','Pesan igual.']),
+      ['Si una balanza está nivelada, ¿cómo son los pesos de sus dos lados?','Iguales.',['Pesa más el lado izquierdo.','Pesa más el lado derecho.']]
     ]),
-    quizSection('Cuerpos geométricos', 'Reconoce las figuras y escribe tu respuesta.', [
-      guidePicture('p16-sphere','Balón, pelota de playa y globo terráqueo.','Objetos en la fila de la esfera','¿Qué objetos se parecen a una esfera?'),
-      guidePicture('p16-cube','Dado y caja de regalo.','Objetos en la fila del cubo','¿Qué objetos se parecen a un cubo?'),
-      guidePicture('p16-cone','Cono de helado y cono de tránsito.','Objetos en la fila del cono','¿Qué objetos tienen forma de cono?'),
-      guidePicture('p16-cylinder','Lata de bebida, vela y lata de conserva. También se acepta el cuerpo de la taza.','Objetos en la fila del cilindro','¿Qué objetos tienen un cuerpo cilíndrico?'),
-      ['¿La superficie de una esfera es plana o curva?','Curva.'], ['¿Las caras de un cubo son planas o curvas?','Planas.']
+    quizSection('Cuerpos geométricos', 'Reconoce las figuras y elige la respuesta correcta.', [
+      guidePicture('p16-sphere','Balón, pelota de playa y globo terráqueo.','Objetos en la fila de la esfera','¿Qué grupo tiene solo objetos con forma de esfera?',['Balón, regalo y globo terráqueo.','Regalo y pelota de playa.']),
+      guidePicture('p16-cube','Dado y caja de regalo.','Objetos en la fila del cubo','¿Qué grupo tiene solo objetos con forma de cubo?',['Dado y sombrero de fiesta.','Caja de regalo y libro.']),
+      guidePicture('p16-cone','Cono de helado y cono de tránsito.','Objetos en la fila del cono','¿Qué grupo tiene solo objetos con forma de cono?',['Cono de tránsito y rebanada de pizza.','Rebanada de pizza y cono de helado.']),
+      guidePicture('p16-cylinder','Lata de bebida, vela y lata de conserva.','Objetos en la fila del cilindro','¿Qué grupo tiene solo objetos con cuerpo cilíndrico?',['Balón, cubo y cono de tránsito.','Una caja, un libro y un dado.']),
+      ['¿La superficie de una esfera es plana o curva?','Curva.',['Plana.']], ['¿Las caras de un cubo son planas o curvas?','Planas.',['Curvas.']]
     ]),
-    quizSection('Restas', 'Resuelve y escribe el resultado.', [['5 − 1','4'],['10 − 7','3'],['8 − 1','7'],['6 − 6','0']]),
-    quizSection('Sumas de dos cifras', 'Resuelve y escribe el resultado.', [['34 + 15','49'],['70 + 14','84'],['80 + 10','90'],['34 + 11','45']])
+    quizSection('Restas', 'Resuelve y elige el resultado.', [['5 − 1','4',['3','6']],['10 − 7','3',['2','7']],['8 − 1','7',['6','9']],['6 − 6','0',['1','6']]]),
+    quizSection('Sumas de dos cifras', 'Resuelve y elige el resultado.', [['34 + 15','49',['39','59']],['70 + 14','84',['74','94']],['80 + 10','90',['70','81']],['34 + 11','45',['35','44']]])
   ],
   civics: [
-    quizSection('Acciones y cuidados', 'Observa o lee cada caso. Escribe tu respuesta a mano.', [
-      guidePicture('p19-actions','La imagen del centro: tirar del cabello.','Tres escenas con compañeros','¿Cuál muestra una acción que lastima?'),
-      ['¿Por qué son importantes las reglas en la escuela?','Por ejemplo: nos ayudan a cuidarnos y convivir.'],
-      ['Escribe dos cosas que puedes hacer para cuidar a un animal.','Por ejemplo: darle agua y alimento apropiado.'],
-      ['Escribe una acción para cuidar una planta.','Por ejemplo: regarla según lo que necesita.'],
-      ['Si ves basura en el parque, ¿qué puedes hacer para cuidar ese lugar?','Por ejemplo: pedir ayuda a un adulto y depositarla en un bote.']
+    quizSection('Acciones y cuidados', 'Observa o lee cada caso y elige la respuesta correcta.', [
+      guidePicture('p19-actions','La imagen del centro.','Tres escenas con compañeros','¿Cuál muestra una acción que lastima?',['La imagen de la izquierda.','La imagen de la derecha.']),
+      ['¿Por qué son importantes las reglas en la escuela?','Nos ayudan a cuidarnos y convivir.',['Sirven para que nadie pueda aprender.','Sirven para permitir que lastimemos a otros.']],
+      ['¿Qué dos cosas puedes hacer para cuidar a un animal?','Darle agua limpia y alimento apropiado.',['Quitarle el agua y esconder su comida.','Asustarlo y dejar su espacio sucio.']],
+      ['¿Qué puedes hacer para cuidar una planta?','Regarla según lo que necesita.',['Arrancarle las hojas sanas.','Dejarla secar por completo.']],
+      ['Si ves basura en el parque, ¿qué puedes hacer para cuidar ese lugar?','Avisar a un adulto y depositarla en un bote con su ayuda.',['Empujarla hacia los juegos.','Dejar más basura en el suelo.']]
     ]),
-    quizSection('Tecnología en casa y en la escuela', 'Dibuja o escribe lo que indica cada pregunta.', [
-      quizDrawing('Dibuja un aparato tecnológico de tu casa.','Por ejemplo, un televisor o un teléfono.'),
-      quizDrawing('Dibuja un aparato tecnológico que se use en la escuela.','Por ejemplo, una tableta o un proyector.'),
-      ['¿Qué aparato usarías para llamar a alguien?','Un teléfono.'],
-      ['¿Qué haces si una persona desconocida te escribe en un juego?','Aviso a un adulto de confianza.'],
-      quizDrawing('Dibuja un celular de antes y uno de ahora. Escribe «antes» y «ahora» debajo.','Por ejemplo, antes con teclas físicas y ahora con pantalla táctil.')
+    quizSection('Tecnología en casa y en la escuela', 'Elige el aparato o el ejemplo que responde a cada pregunta.', [
+      ['¿Qué aparato tecnológico puedes encontrar en casa para ver un programa?','Un televisor.',['Una almohada.','Una maceta.']],
+      ['¿Qué aparato tecnológico puede usar la maestra para mostrar imágenes en una pared?','Un proyector.',['Una regla.','Una lonchera.']],
+      ['¿Qué aparato usarías para llamar a alguien?','Un teléfono.',['Una lámpara.','Una calculadora.']],
+      ['¿Qué haces si una persona desconocida te escribe en un juego?','Aviso a un adulto de confianza.',['Le doy mi dirección.','Le mando mi contraseña.']],
+      ['¿Cuál es una diferencia entre muchos celulares de antes y los de hoy?','Muchos de antes tenían teclas; los de hoy suelen tener pantalla táctil.',['Los de antes funcionaban sin energía.','Los de hoy no sirven para llamar.']]
     ]),
-    quizSection('Tomar decisiones', 'Piensa en lo que harías y escribe tu respuesta.', [
-      ['¿Cuál es una buena decisión: burlarte de un compañero que cayó o ayudarle a levantarse?','Ayudarle a levantarse.'],
-      ['Antes de ir a la escuela, ¿qué decisión puedes tomar para llegar a tiempo?','Por ejemplo: preparar la mochila antes o salir a tiempo.'],
-      guidePicture('p21-decisions','La escena de abajo: empujar a un compañero.','Arriba una niña ayuda a un compañero y abajo un niño lo empuja','¿Qué imagen muestra una mala decisión?')
+    quizSection('Tomar decisiones', 'Piensa en lo que harías y elige la mejor decisión.', [
+      ['Si un compañero cae, ¿cuál es una buena decisión?','Ayudarle a levantarse.',['Burlarme.','Empujarlo otra vez.']],
+      ['Antes de ir a la escuela, ¿qué decisión puedes tomar para llegar a tiempo?','Preparar la mochila con anticipación.',['Empezar a buscar mis útiles al salir.','Quedarme jugando hasta que sea tarde.']],
+      guidePicture('p21-decisions','La escena de abajo.','Arriba una niña ayuda a un compañero y abajo un niño lo empuja','¿Qué imagen muestra una mala decisión?',['La escena de arriba.'])
     ])
   ],
   nature: [
-    quizSection('Necesidades y cuidado de los animales', 'Escribe o dibuja lo que pide la pregunta.', [
-      quizDrawing('Dibuja cómo cuidas a una planta o a un animal.','Por ejemplo: regar una planta o darle agua limpia a una mascota.'),
-      ['Escribe tres cosas que necesita un animal para vivir.','Por ejemplo: agua, alimento y aire. También son válidos refugio, descanso o cuidados.'],
-      ['¿Por qué necesita un refugio un animal?','Por ejemplo: para protegerse y descansar.']
+    quizSection('Necesidades y cuidado de los animales', 'Elige la respuesta correcta sobre el cuidado de los seres vivos.', [
+      ['¿Qué acción ayuda a cuidar a un ser vivo?','Darle agua limpia a una mascota.',['Arrancarle las hojas a una planta.','Dejar a una mascota sin comida.']],
+      ['¿Qué tres cosas necesita un animal para vivir?','Agua, alimento y aire.',['Juguetes, dulces y dibujos.','Piedras, plástico y papel.']],
+      ['¿Por qué necesita un refugio un animal?','Para protegerse y descansar.',['Para dejar de necesitar agua.','Para cambiar el color de su cuerpo.']]
     ]),
-    quizSection('Hábitat y desplazamiento', 'Escribe dónde vive o cómo se mueve el animal según la pregunta.', [
-      ['¿Dónde vive un pez del mar?','En el mar, en el agua.'],['¿Cómo se mueve un pez en el agua?','Nada.'],['¿Dónde vive un caballo: en el agua o en la tierra?','En la tierra.'],
-      ['¿Cómo se desplaza un caballo cuando va muy rápido?','Corre o galopa.'],['¿Cómo se desplaza una golondrina por el aire?','Vuela.'],
-      ['¿Cómo se desplaza una serpiente por el suelo?','Repta o se arrastra.'],['¿Qué parte del cuerpo usa un ave para volar?','Las alas.']
+    quizSection('Hábitat y desplazamiento', 'Elige dónde vive o cómo se mueve cada animal.', [
+      ['¿Dónde vive un pez del mar?','En el mar, en el agua.',['En la copa de un árbol.','Debajo de la arena del desierto.']],['¿Cómo se mueve un pez en el agua?','Nada.',['Galopa.','Vuela.']],['¿Dónde vive un caballo?','En la tierra.',['En el mar.','En un río.']],
+      ['¿Cómo se desplaza un caballo cuando va muy rápido?','Corre o galopa.',['Repta.','Vuela.']],['¿Cómo se desplaza una golondrina por el aire?','Vuela.',['Nada.','Galopa.']],
+      ['¿Cómo se desplaza una serpiente por el suelo?','Repta o se arrastra.',['Galopa.','Vuela.']],['¿Qué parte del cuerpo usa un ave para volar?','Las alas.',['El pico.','Las patas.']]
     ]),
-    quizSection('El Sol y la Luna', 'Dibuja y escribe tus ideas a mano.', [
-      quizDrawing('Dibuja el Sol y escribe tres características.','Por ejemplo: es una estrella, da luz y da calor.'),
-      quizDrawing('Dibuja la Luna y escribe tres características.','Por ejemplo: es un satélite de la Tierra, refleja la luz del Sol y se ve con distintas formas.'),
-      ['¿Cuántas lunas naturales tiene la Tierra?','Una.']
+    quizSection('El Sol y la Luna', 'Elige la respuesta correcta sobre el Sol y la Luna.', [
+      ['¿Qué tres características corresponden al Sol?','Es una estrella, da luz y da calor.',['Es un satélite, gira alrededor de la Tierra y tiene fases.','Es un planeta, es frío y solo se ve de noche.']],
+      ['¿Qué tres características corresponden a la Luna?','Es un satélite, refleja la luz del Sol y tiene fases.',['Es una estrella, produce luz propia y nos da calor.','Es un planeta, tiene mares de agua y siempre se ve igual.']],
+      ['¿Cuántas lunas naturales tiene la Tierra?','Una.',['Dos.','Ninguna.']]
     ]),
-    quizSection('El día y la noche', 'Observa y elige, o dibuja tu propio ejemplo.', [
-      guidePicture('p24-day','Hacer la tarea o estudiar.','Un niño haciendo la tarea junto a un niño dormido','¿Qué actividad harías durante el día?'),
-      guidePicture('p24-night','Dormir.','Un niño dormido junto a una niña regando plantas bajo el Sol','¿Qué actividad harías por la noche?'),
-      quizDrawing('Dibuja algo que haces de día y algo que haces de noche. Escribe «día» y «noche» debajo.','Por ejemplo: jugar de día y dormir por la noche.')
+    quizSection('El día y la noche', 'Elige la actividad que corresponde al día o a la noche.', [
+      guidePicture('p24-day','Hacer la tarea o estudiar.','Un niño haciendo la tarea junto a un niño dormido','¿Cuál de estas actividades se suele hacer durante el día?',['Dormir toda la noche.']),
+      guidePicture('p24-night','Dormir.','Un niño dormido junto a una niña regando plantas bajo el Sol','¿Qué actividad se suele hacer por la noche?',['Regar plantas bajo el Sol.']),
+      ['¿Cuál es un ejemplo de una actividad de día y otra de noche?','Jugar en el recreo de día y dormir por la noche.',['Ver el Sol a medianoche y dormir durante el recreo.','Ver el Sol a medianoche y llegar al recreo de madrugada.']]
     ])
   ]
 };
@@ -398,20 +398,21 @@ const spanishSections = {
 function quizSection(title, directions, items, {story, bank} = {}) {
   return {
     title:[title,title], directions:[directions,directions], story,
-    items:items.map(item => Array.isArray(item) ? {text:item[0], answer:item[1], options:bank} : item)
+    items:items.map(item => {
+      if (!Array.isArray(item)) return item;
+      const [text, answer, alternatives] = item;
+      return {text, answer, options:bank, choices:alternatives && [answer, ...alternatives]};
+    })
   };
 }
 
 function quizChoice(text, options, answer) {
-  return {text, options, answer};
+  const solution = answer.replace(/^[A-Z] · /, '');
+  return {text, options, answer:solution, choices:options.map(option => option.replace(/^[A-Z]\. /, ''))};
 }
 
-function guidePicture(image, answer, alt, text) {
-  return {image:`guide-${image}`, answer, alt, text};
-}
-
-function quizDrawing(text, answer) {
-  return {text, answer, drawing:true};
+function guidePicture(image, answer, alt, text, alternatives) {
+  return {image:`guide-${image}`, answer, alt, text, choices:alternatives && [answer, ...alternatives]};
 }
 
 const englishSections = {
@@ -545,7 +546,7 @@ const copy = {
   exam:['Practice Quiz','Practice Quiz'], chooseSubject:['Choose a subject','Elige una materia'], home:['← Home','← Inicio'], returnCurrent:['Back to Block 2','Volver al bimestre 2'],
   empty:['This block has no activities yet.','Todavía no hay actividades cargadas para este bimestre.'],
   studyCopy:['Choose a subject and work through every section of the guide.','Elige una materia y resuelve cada sección de la guía.'],
-  examCopy:['Choose a subject. Complete the exercises, then review your work with a parent.','Elige una materia. Completa los ejercicios y revisa tu trabajo con un adulto al terminar.'],
+  examCopy:['Choose a subject. Complete the exercises, then review your work with a parent.','Elige una materia y una respuesta en cada ejercicio. Revisa tus resultados al terminar.'],
   listenDirections:['Listen in English','Escuchar en inglés'], listenSpanish:['Spanish','Español'],
   noAudio:['Audio is unavailable in this browser.','El audio no está disponible en este navegador.'],
   tapAudio:['Tap Listen in English to hear the directions.','Toca «Escuchar en inglés» para oír la consigna.'],
@@ -826,9 +827,14 @@ function shuffle(items, random) {
 
 function list(subject, seed) {
   let randomState = seed;
+  let choiceState = seed;
   const random = () => {
     randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0;
     return randomState / 2 ** 32;
+  };
+  const choiceRandom = () => {
+    choiceState = (Math.imul(choiceState, 1103515245) + 12345) >>> 0;
+    return choiceState / 2 ** 32;
   };
   return sections[subject].flatMap((section, sectionIndex) => {
     const items = seed === undefined ? section.items : shuffle(section.items, random);
@@ -844,6 +850,7 @@ function list(subject, seed) {
         }
         presentation = {...item, options};
       }
+      if (seed !== undefined && item.choices) presentation = {...presentation, choices:shuffle(item.choices, choiceRandom)};
       return {section, sectionIndex, sectionSize:items.length, item:presentation, itemIndex};
     });
   });
@@ -961,17 +968,18 @@ function render() {
     const itemAudio = spanishQuiz ? button('▶ Escuchar la pregunta', () => speak(item.text, locale)) : promptAudio(item.text, item.spanish, `prompt:${record.index}`, label);
     question.append(promptText(item.text, locale), itemAudio);
   }
-  if (item.drawing) renderInkPad(saved, true);
+  if (spanishQuiz && item.choices && !saved?.ink) renderChoices(item, saved, locale);
+  else if (item.drawing) renderInkPad(saved, true);
   else if (exam) renderWriting(item, saved);
   else if (item.order) renderOrder(item, saved);
   else renderChoices(item, saved);
   if (enteringSection) speak(instruction.textContent, locale, true);
 }
 
-function renderChoices(item, saved) {
+function renderChoices(item, saved, locale = 'en-US') {
   const group = node('div', '', 'ruta-answers');
-  group.lang = 'en';
-  for (const option of item.options) {
+  group.lang = locale;
+  for (const option of item.choices || item.options) {
     const control = button(option, () => {
       for (const peer of group.querySelectorAll('[data-choice]')) {
         peer.setAttribute('aria-pressed',String(peer === control));
@@ -979,7 +987,7 @@ function renderChoices(item, saved) {
       }
       selectedAnswer = option;
       next.hidden = false;
-      if (!item.pair) speak(option);
+      if (!item.pair) speak(option, locale);
     });
     control.dataset.choice = '';
     control.setAttribute('aria-pressed',String(option === saved));
@@ -1188,8 +1196,8 @@ function showResult() {
 
   const parent = node('details');
   parent.open = exam;
-  parent.append(node('summary', exam ? 'Revisa tus respuestas' : t('openReview')), node('p', exam ? 'Abre cada sección para ver las preguntas y lo que escribiste.' : t('reviewIntro')));
-  if (exam || rows.some(({item}) => item.drawing)) parent.append(node('p', t('reviewQuiz')));
+  parent.append(node('summary', exam ? 'Revisa tus respuestas' : t('openReview')), node('p', exam ? 'Abre cada sección para ver las preguntas y tus respuestas.' : t('reviewIntro')));
+  if (rows.some(({item}, index) => (exam || item.drawing) && !isChoiceAnswer(item, record.answers[index]))) parent.append(node('p', t('reviewQuiz')));
   let exercises;
   for (const [index, {section, item, itemIndex}] of rows.entries()) {
     if (itemIndex === 0) {
@@ -1216,14 +1224,15 @@ function showResult() {
       result.append(frames);
     }
     const answer = record.answers[index];
-    if (item.drawing || typeof answer?.ink === 'string') {
+    const autoMarked = exam && isChoiceAnswer(item, answer);
+    if ((item.drawing && !autoMarked) || typeof answer?.ink === 'string') {
       const {canvas} = makePad(responseStrokes(answer, item.drawing), !item.drawing);
       if (answer?.aspect > 0) canvas.style.aspectRatio = String(answer.aspect);
       result.append(node('strong', t('student')), canvas);
     } else result.append(node('p', `${t('student')} — ${answer}`));
     if (item.answer) result.append(node('p', `${t('expected')} — ${item.answer}`));
-    if (exam || item.drawing) result.append(reviewControl(index, record, refreshSummary));
-    else result.append(node('p', t(record.answers[index] === item.answer ? 'correctMark' : 'practiceMark')));
+    if (!autoMarked && (exam || item.drawing)) result.append(reviewControl(index, record, refreshSummary));
+    else result.append(node('p', t(answer === item.answer ? 'correctMark' : 'practiceMark')));
     exercises.append(result);
   }
   review.append(summary, parent);
@@ -1271,13 +1280,20 @@ function combineResults(results) {
   return total;
 }
 
+function isChoiceAnswer(item, answer) {
+  return typeof answer === 'string' && Boolean(item.choices?.includes(answer));
+}
+
 function summarizeAttempt(rows, record, exam, subject) {
   const bySection = sections[subject].map(() => emptyResults());
   for (const [index, {item, sectionIndex}] of rows.entries()) {
     const counts = bySection[sectionIndex];
     if (!record.answers[index]) continue;
     counts.completed++;
-    if (exam || item.drawing) {
+    if (exam && isChoiceAnswer(item, record.answers[index])) {
+      if (record.answers[index] === item.answer) counts.confirmed++;
+      else counts.practice++;
+    } else if (exam || item.drawing) {
       if (record.grades?.[index] === 'correct') counts.confirmed++;
       else if (record.grades?.[index] === 'practice') counts.practice++;
       else counts.pending++;
@@ -1497,6 +1513,11 @@ next.addEventListener('click', () => {
   }
   if (!selectedAnswer) return;
   const item = rows[record.index].item;
+  if (state.mode === 'exam' && item.choices) {
+    record.answers[record.index] = selectedAnswer;
+    advanceQuestion();
+    return;
+  }
   const correct = selectedAnswer === item.answer;
   const kind = correct ? 'correct' : 'retry';
   record.answers[record.index] = selectedAnswer;
